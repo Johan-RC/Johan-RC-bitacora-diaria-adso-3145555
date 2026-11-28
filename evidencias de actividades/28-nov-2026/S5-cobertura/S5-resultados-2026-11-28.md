@@ -13,6 +13,7 @@ El criterio del cuadro maestro es al menos 70% de cobertura unitaria por reposit
 - Portal: `npm run build` pasó y `npm run lint` terminó con código 0, con advertencias existentes.
 - API: `docker compose --env-file .env.example config --quiet` y `docker build -q -t somnguard-api:s5-local .` pasaron. `mvn -B checkstyle:check` terminó con código 0, aunque reportó 1,001 violaciones no bloqueantes porque `failOnViolation` está desactivado.
 - Los workflows de API y device se ajustaron para exigir el umbral y subir reportes. El workflow del portal ya mide y sube reporte; su cobertura global todavía falla.
+- Commits locales firmados, aún sin publicar: API `ade6dab`, device `422ba2a` y portal `2d5eda4`. No se abrieron PR porque el portal no cumple todavía el umbral.
 
 ## Archivos adjuntos
 
