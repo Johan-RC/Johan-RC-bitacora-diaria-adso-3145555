@@ -1,0 +1,16 @@
+S4 — comprobación local de caída parcial (28-11-2026)
+
+Contenedor detenido temporalmente: somnguard-api-minio-1 (S3Mock).
+
+Mientras S3Mock estuvo detenido:
+- Almacenamiento: exited.
+- API: running; estado de Docker: healthy.
+- GET /actuator/health: HTTP 200.
+- PostgreSQL: /run/postgresql:5432 - accepting connections.
+
+Restauración:
+- S3Mock: iniciado y en estado running.
+- API: running / healthy.
+- PostgreSQL: accepting connections.
+
+La prueba confirma continuidad básica de API y base de datos en el entorno local; no confirma operaciones de evidencia que dependan del almacenamiento S3.
