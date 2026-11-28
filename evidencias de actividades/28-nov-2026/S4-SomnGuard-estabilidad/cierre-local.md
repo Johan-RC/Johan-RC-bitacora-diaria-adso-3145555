@@ -23,4 +23,4 @@
 
 ## Estado de entrega
 
-La verificación técnica local de S4 está completa. Falta publicar la rama de cambios contra `develop`, obtener el resultado de CI y solicitar/recibir las revisiones de los instructores. No se fusionó nada.
+La verificación técnica local de S4 está completa. El cambio quedó publicado en el [PR #68 hacia `develop`](https://github.com/SomnGuard/somnguard-api/pull/68), desde `recovery/2026-11-28-s4-stability`. Al archivar esta evidencia, GitHub muestra 1 comprobación CI pendiente. La revisión de `ariel5253` quedó solicitada y pendiente; `cjsarasty456` y `javierpintod` no aparecen disponibles en el selector de revisores de este repositorio. El PR permanece abierto y no se fusionó.
