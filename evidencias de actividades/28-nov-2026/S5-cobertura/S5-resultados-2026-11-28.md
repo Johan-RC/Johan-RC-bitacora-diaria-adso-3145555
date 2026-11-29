@@ -25,3 +25,14 @@ S5 **cumple localmente en API, device y portal**, pero sigue **pendiente de cier
 ## Evidencia
 
 Los logs de pruebas y validación, reportes JaCoCo/Coverage.py/Vitest y la validación Liquibase están en esta carpeta. `baseline-s5-2026-11-28.md` conserva las cifras iniciales medidas antes de ampliar pruebas.
+
+
+## Aclaración de ramas — 29/11/2026
+
+Por la regla indicada por Johan, los PR de SomnGuard deben salir de ramas basadas en `develop` y apuntar a `develop`; no se abrirán PR hacia `QA`, `staging` ni `main`. Las ramas candidatas basadas en `main` que se habían publicado para device y portal no se usarán para revisión. Se conservaron sin modificarlas ni eliminarlas.
+
+- API: `recovery/2026-11-28-s5-coverage`, base `develop` (`0681d32`), commit `ade6dab`.
+- Device: `recovery/2026-11-28-s5-coverage-develop`, base `develop` (`d6f972f`), commit `8ae8648`.
+- Portal: `recovery/2026-11-28-s5-coverage-develop`, base `develop` (`e872c0d`), commits `be43712` y `6091a40`.
+
+Las ramas device y portal corregidas se publicaron en `origin` el 29/11. No hay PR S5 abierto ni CI remoto de estos cambios. El Acta pide CI verde sobre `main`, criterio que queda sin resolver frente al flujo de PR autorizado por Johan; no se cambiará el destino sin instrucción del instructor. También sigue pendiente definir si `somnguard-db` requiere una métrica de cobertura aplicable. S5 no se declara cerrada.

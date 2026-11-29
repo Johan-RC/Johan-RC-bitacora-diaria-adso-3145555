@@ -1,0 +1,23 @@
+SomnGuard S5 — verificacion de ramas, 2026-11-29
+
+Regla aplicada: rama fuente basada en develop; destino de cualquier PR: develop. No abrir PR hacia QA, staging ni main.
+
+API
+  source: recovery/2026-11-28-s5-coverage
+  merge-base con origin/develop: 0681d32f5366ff4365a3c77046b16f0f9cb26ed3
+  HEAD: ade6dabf66dbcba8aaac4d411629394d7704d9f1 (commit firmado; verificado G)
+
+Device
+  source: recovery/2026-11-28-s5-coverage-develop
+  merge-base con origin/develop: d6f972f8ea7af2f7891eb787e8a08172b4e37dc0
+  HEAD: 8ae8648da03a6a1b4e70dbe31c1e91c5b18d52f1 (commit firmado; verificado G)
+  push a origin: correcto
+
+Portal
+  source: recovery/2026-11-28-s5-coverage-develop
+  merge-base con origin/develop: e872c0d0bd20f186a6734866c5d0500a4f913e83
+  commits: be43712, 6091a40 (firmados; verificados G)
+  push a origin: correcto
+
+Estado de PR al registrar: no hay PR S5 abierto. API PR #68 es de S4 y su destino es develop.
+La actividad S5 sigue pendiente de CI remoto conforme al flujo aprobado y de aclarar el requisito del Acta 11 que menciona CI en main, además de la métrica aplicable al repositorio de base de datos.

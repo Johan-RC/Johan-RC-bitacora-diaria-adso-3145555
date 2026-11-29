@@ -1,0 +1,127 @@
+
+> somnguard-web@0.0.0 test
+> vitest run --coverage
+
+
+ RUN  v5.0.5 C:/Users/rodri/OneDrive/Documentos/ChatGPT/Plan de mejoramiento/SomnGuard/somnguard-portal
+      Coverage enabled with v8
+
+Not implemented: navigation to another Document
+
+ Test Files  31 passed (31)
+      Tests  139 passed (139)
+   Start at  19:25:40
+   Duration  28.45s (environment 56%, tests 22%, setup 14%, transform 3%, worker 2%, import 2%)
+
+Environment  jsdom was created 31 times · 160.47s total, 56% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      69 |    61.07 |   68.45 |   72.01 |                   
+ src/app           |       0 |      100 |       0 |       0 |                   
+  App.tsx          |       0 |      100 |       0 |       0 | 5                 
+ src/app/layouts   |   76.41 |    79.43 |   60.91 |   75.23 |                   
+  AdminLayout.tsx  |       0 |      100 |       0 |       0 | 5                 
+  PublicLayout.tsx |   91.17 |      100 |      70 |   91.17 | 79,88-89          
+  RoleHeader.tsx   |       0 |        0 |       0 |       0 | 7-17              
+  ShellLayout.tsx  |      80 |    77.31 |   63.88 |   78.88 | ...68,500,522-529 
+  UserLayout.tsx   |       0 |      100 |       0 |       0 | 6-20              
+ src/app/providers |       0 |      100 |       0 |       0 |                   
+  AppProviders.tsx |       0 |      100 |       0 |       0 | 7                 
+ src/app/router    |   27.58 |    48.38 |   21.05 |    20.4 |                   
+  AppRouter.tsx    |       0 |        0 |       0 |       0 | 36-44             
+  ...lowRoutes.tsx |       0 |        0 |       0 |       0 | 10-72             
+  paths.ts         |     100 |    93.75 |     100 |     100 | 44                
+ ...p/router/pages |       0 |        0 |       0 |       0 |                   
+  ...iddenPage.tsx |       0 |        0 |       0 |       0 | 6-15              
+ .../analytics/api |   95.95 |    75.38 |   95.74 |   96.75 |                   
+  analytics-pdf.ts |   97.11 |     74.1 |     100 |   97.87 | 54,58-60          
+  analytics.api.ts |   89.74 |     77.1 |   85.71 |   89.28 | 65-66,86          
+ ...s/analytics/ui |   85.93 |    80.98 |   80.95 |   94.18 |                   
+  ...yticsPage.tsx |   85.93 |    80.98 |   80.95 |   94.18 | ...15,129-130,158 
+ ...tures/auth/api |   80.83 |    64.13 |   95.83 |   83.49 |                   
+  auth.api.ts      |   80.83 |    64.13 |   95.83 |   83.49 | ...16-121,140-146 
+ ...res/auth/model |   88.67 |     72.5 |    91.3 |   89.89 |                   
+  AuthContext.tsx  |   88.67 |     72.5 |    91.3 |   89.89 | 38-50             
+ ...atures/auth/ui |   63.42 |    60.03 |   64.54 |   62.73 |                   
+  AuthModals.tsx   |   79.57 |    76.72 |   81.13 |   78.94 | ...70-479,505-527 
+  ...urityPage.tsx |       0 |        0 |       0 |       0 | 11-108            
+  ...swordPage.tsx |   69.02 |    61.71 |   71.42 |   73.95 | ...16,123-129,283 
+  ...EmailPage.tsx |   56.52 |    45.16 |   54.54 |   60.65 | ...,72-87,122-123 
+  ...tCodePage.tsx |   46.15 |    34.04 |   58.33 |   50.63 | ...09,117,153-154 
+ ...s/dashboard/ui |   92.89 |    76.19 |   87.87 |   96.05 |                   
+  ...Dashboard.tsx |   97.29 |       80 |     100 |     100 | ...,65,89,101-103 
+  Dashboard.tsx    |   96.03 |    57.14 |     100 |     100 | 17-44,100-102     
+  ...Dashboard.tsx |       0 |      100 |       0 |       0 | 6-37              
+ ...management/api |     100 |    80.24 |     100 |     100 |                   
+  ...config.api.ts |     100 |    82.75 |     100 |     100 | 28,34             
+  devices.api.ts   |     100 |    78.84 |     100 |     100 | 48-52,55,73-83    
+ ...-management/ui |    60.3 |     60.2 |      55 |   63.97 |                   
+  ...onfigPage.tsx |       0 |        0 |       0 |       0 | 10-77             
+  ...eListPage.tsx |    84.5 |    84.28 |   76.74 |   88.03 | ...98-199,211-213 
+  ...ementPage.tsx |       0 |      100 |       0 |       0 | 5                 
+ ...ifications/api |   96.61 |    84.04 |     100 |   98.03 |                   
+  browserNotify.ts |   92.59 |    91.66 |     100 |   95.65 | 36                
+  ...ations.api.ts |     100 |    82.92 |     100 |     100 | ...91,111-112,148 
+ ...tifications/ui |       0 |        0 |       0 |       0 |                   
+  ...tionsPage.tsx |       0 |        0 |       0 |       0 | 7-50              
+  ...ionBanner.tsx |       0 |        0 |       0 |       0 | 15-39             
+ ...s/security/api |     100 |    82.05 |     100 |     100 |                   
+  ...-users.api.ts |     100 |    82.05 |     100 |     100 | 39,41-42,51-57    
+ ...es/security/ui |   68.56 |    54.62 |   65.06 |   73.19 |                   
+  CatalogsPage.tsx |       0 |        0 |       0 |       0 | 7-99              
+  RolesPage.tsx    |    93.4 |    83.69 |   86.44 |   95.76 | 45,59,116,122,141 
+  SecurityPage.tsx |       0 |      100 |       0 |       0 | 5                 
+  UsersPage.tsx    |   88.12 |    82.96 |      88 |   91.74 | ...03,117,129,145 
+ .../streaming/api |      95 |    79.45 |     100 |   97.14 |                   
+  stream.api.ts    |      95 |    79.45 |     100 |   97.14 | 91                
+ ...treaming/model |       0 |        0 |       0 |       0 |                   
+  useLiveStream.ts |       0 |        0 |       0 |       0 | 19-187            
+ ...s/streaming/ui |   44.62 |     37.5 |   30.98 |   47.07 |                   
+  AutoLiveBox.tsx  |   54.26 |     47.5 |    42.3 |   58.12 | ...52-353,391-392 
+  ...LivePanel.tsx |       0 |        0 |       0 |       0 | 8-82              
+  ...reamModal.tsx |       0 |        0 |       0 |       0 | 15-74             
+ ...user-alerts/ui |   49.47 |    44.56 |      56 |   49.36 |                   
+  MyAlertsPage.tsx |   88.67 |       82 |     100 |   92.85 | 15-17             
+  ...encesPage.tsx |       0 |        0 |       0 |       0 | 7-144             
+ ...ser-device/api |     100 |    89.47 |     100 |     100 |                   
+  account.api.ts   |     100 |    89.47 |     100 |     100 | 4-18              
+ ...user-device/ui |   85.36 |    78.46 |   78.94 |    88.6 |                   
+  ...countPage.tsx |   94.59 |    78.46 |     100 |   98.59 | 77                
+  MyDevicePage.tsx |       0 |      100 |       0 |       0 | 5-6               
+  ...pportPage.tsx |       0 |      100 |       0 |       0 | 6-69              
+ ...ser-events/api |   77.27 |    72.72 |   83.33 |      80 |                   
+  events.api.ts    |   77.27 |    72.72 |   83.33 |      80 | 92-95             
+ ...user-events/ui |   70.53 |    54.81 |   67.08 |   77.77 |                   
+  ...ventsPage.tsx |       0 |        0 |       0 |       0 | 7-66              
+  MyEventsPage.tsx |   89.64 |    76.38 |   94.64 |   93.33 | ...41,190,542,549 
+ src/shared/api    |   74.83 |    56.55 |   90.16 |   84.95 |                   
+  client.ts        |   85.24 |    79.62 |   42.85 |   92.45 | 19-22,92-93       
+  endpoints.ts     |   78.12 |    57.57 |   97.05 |   96.05 | 11,29,57          
+  errors.ts        |   60.17 |    46.83 |      90 |   64.28 | 111-157           
+  secureStorage.ts |   94.44 |       75 |     100 |     100 | 21-49             
+ src/shared/hooks  |   78.53 |    63.58 |   78.48 |   85.28 |                   
+  ...oAnimation.ts |   71.68 |     64.4 |   73.52 |   81.73 | ...27,135,140-142 
+  ...oAnimation.ts |   83.19 |    63.15 |   82.22 |   87.17 | ...17,268-269,293 
+ src/shared/i18n   |      96 |    61.53 |     100 |     100 |                   
+  ...geContext.tsx |      96 |    61.53 |     100 |     100 | 387-418           
+ src/shared/lib    |   94.07 |    92.38 |     100 |     100 |                   
+  validation.ts    |   94.07 |    92.38 |     100 |     100 | ...54,157,161,182 
+ src/shared/theme  |   96.96 |     87.5 |     100 |     100 |                   
+  ThemeContext.tsx |   95.45 |    83.33 |     100 |     100 | 42                
+ src/shared/ui     |   25.58 |    29.16 |   38.09 |   29.72 |                   
+  Footer.tsx       |     100 |       50 |     100 |     100 | 29-33             
+  ...guardLogo.tsx |    5.88 |     7.14 |   33.33 |    5.88 | 8-48              
+  Toast.tsx        |   15.78 |      100 |   15.38 |   23.07 | 10-32             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 69% ( 3224/4672 )
+Branches     : 61.07% ( 2280/3733 )
+Functions    : 68.45% ( 764/1116 )
+Lines        : 72.01% ( 2661/3695 )
+================================================================================
