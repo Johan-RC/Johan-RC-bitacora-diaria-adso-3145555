@@ -1,0 +1,79 @@
+C:\Users\rodri\OneDrive\Documentos\ChatGPT\Plan de mejoramiento\SomnGuard\somnguard-device\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\rodri\OneDrive\Documentos\ChatGPT\Plan de mejoramiento\SomnGuard\somnguard-device
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 273 items
+
+tests\unit\test_backend.py .....................                         [  7%]
+tests\unit\test_buffer.py ...........                                    [ 11%]
+tests\unit\test_config.py ...............                                [ 17%]
+tests\unit\test_detector_escalation.py .....                             [ 19%]
+tests\unit\test_device_004.py .........                                  [ 22%]
+tests\unit\test_distraction.py .................                         [ 28%]
+tests\unit\test_edge_sync.py ....                                        [ 30%]
+tests\unit\test_evidence.py .....                                        [ 31%]
+tests\unit\test_identity.py .....                                        [ 33%]
+tests\unit\test_manager_states.py ...................                    [ 40%]
+tests\unit\test_pipeline.py ..........                                   [ 44%]
+tests\unit\test_point9_artifacts.py ..                                   [ 45%]
+tests\unit\test_presence.py .....                                        [ 46%]
+tests\unit\test_s5_device_services.py ..........                         [ 50%]
+tests\unit\test_s5_landmarks.py ........                                 [ 53%]
+tests\unit\test_s5_manager_coverage.py ................................. [ 65%]
+............................................                             [ 81%]
+tests\unit\test_s5_watchdog.py ..                                        [ 82%]
+tests\unit\test_seatbelt.py .....                                        [ 84%]
+tests\unit\test_somnolence.py .......................                    [ 92%]
+tests\unit\test_streaming.py .........                                   [ 95%]
+tests\unit\test_sync.py .......                                          [ 98%]
+tests\unit\test_transport_security.py ....                               [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+app\alerting\alert_queue.py       121     37    69%   49-51, 69-86, 106-109, 130-133, 143-147, 161-164
+app\alerting\escalation.py         57     12    79%   43, 61-62, 66-67, 70-75, 99-100
+app\alerting\sound_player.py      100     18    82%   11-14, 20-23, 38, 50-51, 57-62, 77-78, 95-96
+app\analysis\detector.py          131     26    80%   54-60, 63-67, 71, 103-104, 148, 166-169, 198-210
+app\analysis\distraction.py       324     89    73%   96-98, 156-161, 166-179, 182-191, 201-204, 232, 239-252, 261-277, 280-285, 301, 305-306, 315, 361, 372-373, 376-377, 398, 469-478, 496-502
+app\analysis\ear_mar.py           183     69    62%   28, 32, 40, 44, 53, 69, 75-78, 100-125, 130-151, 156, 172-177, 184-185, 239, 243, 251-253, 255
+app\analysis\landmarks.py         109     26    76%   22-23, 67-69, 140-141, 150-167, 178-180
+app\analysis\pipeline.py          132     35    73%   69-90, 93-99, 136-138, 145-146, 151-152, 157, 166-167
+app\analysis\seatbelt.py           88     12    86%   45, 48-51, 55, 71, 73-74, 149-151
+app\analysis\severity.py           18      0   100%
+app\analysis\somnolence.py        240     45    81%   88, 135-136, 151-152, 192, 208-211, 272, 293-295, 315, 329-330, 353-364, 394-411
+app\capture\camera.py              73      5    93%   43, 48-49, 53, 71
+app\capture\evidence.py            87     27    69%   52, 56, 68, 71, 76-77, 79, 84-86, 106-111, 114, 126-128, 132-134, 136, 138-140
+app\common\config.py              303     63    79%   60-61, 67, 72, 93, 111-112, 117-122, 137-138, 143-144, 175, 190-191, 196-198, 211-212, 216-217, 223, 231-236, 282, 285-286, 298-299, 328-329, 334, 337-338, 382-383, 393, 395-396, 402-403, 406, 412-413, 415, 429, 434-435, 495-496, 520-521, 525-526
+app\common\models.py              162     16    90%   103, 121-144, 165
+app\common\watchdog.py             48     14    71%   32-33, 41-42, 44-54, 64-65
+app\device\backend.py             224     39    83%   85-86, 143, 154, 171-177, 196, 198, 200, 216, 289-290, 292, 294, 299-303, 307-308, 315-316, 319-320, 337, 341, 350-351, 354-355, 358-359, 362-363
+app\device\event_queue.py          45     12    73%   28-30, 34-35, 41, 50, 58-59, 69, 72-73
+app\device\identity.py            149     35    77%   62-72, 94-103, 115-117, 133-134, 138-140, 157-158, 181-183, 203-204
+app\device\manager.py             841    140    83%   142-144, 230, 254-255, 411, 521-522, 581-582, 585-586, 601, 636-639, 652-653, 657-658, 670-671, 677-678, 680-682, 691, 706, 708, 724, 740, 759-760, 764-768, 771, 779, 782-783, 796-797, 799-802, 809-810, 820, 823-824, 833-834, 844-845, 865-866, 869, 875-877, 881-882, 920-921, 927-932, 938, 975-977, 988-989, 993, 996-997, 1000-1001, 1004-1027, 1036-1037, 1055-1056, 1058, 1063-1064, 1071-1072, 1082-1083, 1094, 1097-1098, 1103-1104, 1110-1111, 1150-1155, 1160-1161, 1170-1171, 1177-1182, 1194, 1196, 1206
+app\main.py                        14      5    64%   16-20
+app\monitoring\presence.py         62     13    79%   55-64, 81-83
+app\storage\__init__.py             2      0   100%
+app\storage\buffer.py             218     52    76%   61-62, 67-68, 81-83, 105-107, 115-123, 136, 150-152, 164-165, 182-184, 197-199, 204, 219-220, 224-229, 242-244, 284-287, 305-307, 358-359
+app\streaming\__init__.py           4      0   100%
+app\streaming\frames.py            25      9    64%   20-21, 24-25, 28, 30, 34, 36-37
+app\streaming\livekit_pub.py      123    123     0%   7-165
+app\streaming\publisher.py        287    252    12%   29-49, 66, 73, 75, 83-128, 133-148, 156-219, 224-318, 323-334, 340-385
+app\streaming\session.py           78     12    85%   64-65, 78, 110-118
+app\streaming\webrtc.py            81     81     0%   7-126
+app\streaming\webrtc_track.py      47     47     0%   2-70
+app\sync\__init__.py                3      0   100%
+app\sync\connectivity.py           52      8    85%   44-45, 53-54, 65-68
+app\sync\engine.py                180     49    73%   37-38, 50-51, 75, 79-84, 109-111, 116-117, 124-125, 135, 147-148, 157-160, 163-164, 175-176, 185-186, 193, 200, 202-203, 222, 225, 234-237, 240-242, 248-253
+-------------------------------------------------------------
+TOTAL                            4611   1371    70%
+Required test coverage of 70% reached. Total coverage: 70.27%
+============================ 273 passed in 39.46s =============================

@@ -1,0 +1,8 @@
+Gitleaks v8.30.1; 100% redaction; scan date 2026-11-28.
+Repository              Working tree findings    Full history findings
+somnguard-api           14                       17 generic-api-key patterns in test fixtures; no private-key finding
+somnguard-device        22                       0
+somnguard-db            0                        0
+somnguard-docs          0                        0
+somnguard-portal        0                        0
+Notes: API .env and local dev/test PEM files are ignored and untracked; device_identity.json is ignored and untracked. Values were not copied to this summary. Findings in .venv/target are dependency/build artifacts; test fixtures are not production credentials. Validity/revocation of local ignored development credentials was not established.

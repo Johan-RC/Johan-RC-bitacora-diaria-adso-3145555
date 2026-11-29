@@ -1,0 +1,1746 @@
+=============================================
+ Somnguard - Liquibase Rollback Verification
+=============================================
+Project : somnguard-rollback-test
+Port    : 54333
+
+=== 1. Validando Docker ===
+Docker version 29.9.3, build 5457199
+Docker Compose version v5.7.1
+
+=== 2. Build Liquibase ===
+ Image somnguard-liquibase:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 678B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B 0.1s
+#2 transferring dockerfile: 172B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/liquibase/liquibase:4.33
+#3 ...
+
+#4 [auth] liquibase/liquibase:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/liquibase/liquibase:4.33
+#3 DONE 2.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B 0.1s done
+#5 DONE 0.1s
+
+#6 [1/1] FROM docker.io/liquibase/liquibase:4.33@sha256:e116c935ba22b59a22165207f65c268e363269de30bb1fedacff3755c2abaa8c
+#6 resolve docker.io/liquibase/liquibase:4.33@sha256:e116c935ba22b59a22165207f65c268e363269de30bb1fedacff3755c2abaa8c 0.1s done
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:4f51a1b9ea0e35542b706c63180ef23100d36cfeb7a3e7160ffa600b58958c3f 0.1s done
+#7 exporting config sha256:95e090a34c18cadc48428410e123635a398f64c3ec9d65f9329ebaa0cdfb6516 0.1s done
+#7 exporting attestation manifest sha256:2f11bd3d783cb7edecc4d4d413eb7b56a6f328c8e0a1835e4ef2ad4f5514d6ba 0.1s done
+#7 exporting manifest list sha256:74c1f7f51afa46beb212f1a268c926c2aa7b51c547374e8902d595bc74661990
+#7 exporting manifest list sha256:74c1f7f51afa46beb212f1a268c926c2aa7b51c547374e8902d595bc74661990 0.1s done
+#7 naming to docker.io/library/somnguard-liquibase:latest 0.0s done
+#7 unpacking to docker.io/library/somnguard-liquibase:latest 0.0s done
+#7 DONE 0.7s
+
+#8 resolving provenance for metadata file
+#8 DONE 0.5s
+ Image somnguard-liquibase:latest Built 
+
+=== 3. Levantando PostgreSQL ===
+ Volume somnguard-rollback-test_postgres_data Creating 
+ Network somnguard-rollback-test_default Creating 
+ Volume somnguard-rollback-test_postgres_data Created 
+ Network somnguard-rollback-test_default Created 
+ Container somnguard-rollback-test-postgres-1 Creating 
+ Container somnguard-rollback-test-postgres-1 Created 
+ Container somnguard-rollback-test-postgres-1 Starting 
+ Container somnguard-rollback-test-postgres-1 Started 
+Esperando PostgreSQL healthy...
+  health: starting
+  health: starting
+  health: healthy
+[OK] PostgreSQL healthy.
+
+=== 4. liquibase validate ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-0136e8ab7d44 Creating 
+ Container somnguard-rollback-test-liquibase-run-0136e8ab7d44 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:04:02 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+No validation errors found.
+Liquibase command 'validate' was executed successfully.
+[OK] validate
+
+=== 5. liquibase update ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-6ba6ca273397 Creating 
+ Container somnguard-rollback-test-liquibase-run-6ba6ca273397 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:04:14 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::001-create-security-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::002-create-parameterization-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::003-create-device-management-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::004-create-telemetry-service-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::005-create-monitoring-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::006-create-analytics-schema::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::001-create-security-user::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::002-create-security-role::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::003-create-security-module::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::004-create-security-feature::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::005-create-security-role-feature::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::006-create-security-user-role::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::007-create-security-password-reset-request::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::008-create-security-audit-login::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::009-create-parameterization-event-category::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::010-create-parameterization-severity::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::011-create-parameterization-media-type::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::012-create-parameterization-sound-pattern::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::013-create-parameterization-event-type::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::014-create-parameterization-status-category::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::015-create-parameterization-status::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::016-create-parameterization-status-transition::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::017-create-device-management-device::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::018-create-device-management-device-assignment::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::019-create-device-management-device-config::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::020-create-device-management-device-config-history::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::021-create-telemetry-service-event::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::022-create-telemetry-service-evidence::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::023-create-telemetry-service-alert-log::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::024-create-monitoring-notification::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::025-create-security-user-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::026-create-device-management-device-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::027-create-telemetry-service-event-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::028-create-device-management-device-config-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::029-create-monitoring-notification-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::030-create-security-refresh-token::JuanCarlos
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::031-create-security-email-verification::JuanCarlos
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::032-create-device-provisioning-token::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::033-create-device-provisioning-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::034-create-parameterization-global-config::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::035-create-parameterization-global-config-history::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::036-create-monitoring-notification-template::SomnGuard
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::037-create-monitoring-device-token::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::038-create-monitoring-user-notification-preference::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::001-fk-security-feature-module::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::002-fk-security-role-feature::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::003-fk-security-user-role::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::004-fk-security-password-reset-request::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::005-fk-security-audit-login::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::006-fk-parameterization-event-type::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::007-fk-parameterization-status::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::008-fk-parameterization-status-transition::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::009-fk-device-management-assignment::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::010-fk-device-management-config::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::011-fk-device-management-config-history::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::012-fk-telemetry-service-event::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::013-fk-telemetry-service-evidence::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::014-fk-telemetry-service-alert-log::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::015-fk-monitoring-notification::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::016-fk-status-audit-tables::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::017-fk-security-refresh-token::JuanCarlos
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::018-fk-security-email-verification::JuanCarlos
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::019-alter-device-claim-provisioning::CristianJPalma
+constraint "ck_device_claim_hash_not_empty" of relation "device" does not exist, skipping
+constraint "ck_device_claimed_after_created" of relation "device" does not exist, skipping
+constraint "fk_device_provisioning_token" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::020-fk-device-provisioning::CristianJPalma
+constraint "fk_provisioning_token_device" of relation "device_provisioning_token" does not exist, skipping
+constraint "fk_provisioning_audit_token" of relation "device_provisioning_audit" does not exist, skipping
+constraint "fk_provisioning_audit_device" of relation "device_provisioning_audit" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::021-alter-device-claim-public::CristianJPalma
+constraint "ck_device_claim_code_not_empty" of relation "device" does not exist, skipping
+constraint "uq_device_claim_code" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::022-alter-device-config-version::CristianJPalma
+constraint "ck_device_applied_config_version" of relation "device" does not exist, skipping
+constraint "ck_device_pending_config_update" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::023-alter-monitoring-notification-hu009::CristianJPalma
+constraint "ck_notification_retry_max" of relation "notification" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::024-fk-monitoring-push::CristianJPalma
+Running Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::001-create-analytics-v-event-timeline::CristianJPalma
+Running Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::002-create-analytics-v-metrics-daily::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::001-create-security-indexes::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::002-create-parameterization-indexes::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::003-create-device-management-indexes::CristianJPalma
+relation "idx_device_serial_active" already exists, skipping
+relation "idx_device_status_active" already exists, skipping
+relation "idx_device_heartbeat" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::004-create-telemetry-service-indexes::CristianJPalma
+relation "idx_event_device_time" already exists, skipping
+relation "idx_event_type_severity" already exists, skipping
+relation "idx_event_occurred_at" already exists, skipping
+relation "idx_event_status_active" already exists, skipping
+relation "idx_alert_log_triggered_at" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::005-create-monitoring-indexes::CristianJPalma
+relation "idx_notification_user_time" already exists, skipping
+relation "idx_notification_status_active" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::006-create-analytics-indexes::CristianJPalma
+relation "idx_v_event_timeline_device_time" already exists, skipping
+relation "idx_v_event_timeline_event_type" already exists, skipping
+relation "idx_v_event_timeline_severity" already exists, skipping
+relation "idx_v_metrics_daily_date_device" already exists, skipping
+relation "idx_v_metrics_daily_user_date" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::007-device-assignment-user-unique::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::008-monitoring-push-indexes::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::001-insert-event-category::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::002-insert-severity::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::003-insert-media-type::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::004-insert-sound-pattern::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::005-insert-event-type::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::006-insert-status-category::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::007-insert-status::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::008-insert-status-transition::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::009-insert-security-roles::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::010-insert-security-modules::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::011-insert-security-features::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::012-insert-security-role-feature::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::013-insert-global-config-seed::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::014-insert-notification-templates::CristianJPalma
+
+UPDATE SUMMARY
+Run:                         92
+Previously run:               0
+Filtered out:                92
+-------------------------------
+Total change sets:          184
+
+
+FILTERED CHANGE SETS SUMMARY
+Context mismatch:            92
+
+Liquibase: Update has been successful. Rows affected: 171
+Liquibase command 'update' was executed successfully.
+[OK] update
+
+=== 6. Contando changesets desplegados ===
+Changesets desplegados: 92
+
+=== 7. Liquibase history ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-eb24d08a3b68 Creating 
+ Container somnguard-rollback-test-liquibase-run-eb24d08a3b68 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:04:40 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Liquibase History for jdbc:postgresql://postgres:5432/somnguard_test
+
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| Deployment ID | Update Date        | Changelog Path                                  | Changeset Author | Changeset ID                                            | Tag |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | JuanCarlos       | 001-create-security-schema                              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | JuanCarlos       | 002-create-parameterization-schema                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | JuanCarlos       | 003-create-device-management-schema                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | JuanCarlos       | 004-create-telemetry-service-schema                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | JuanCarlos       | 005-create-monitoring-schema                            |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/01_schemas/0000changelog.yaml            | CristianJPalma   | 006-create-analytics-schema                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 001-create-security-user                                |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 002-create-security-role                                |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 003-create-security-module                              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 004-create-security-feature                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 005-create-security-role-feature                        |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 006-create-security-user-role                           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 007-create-security-password-reset-request              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 008-create-security-audit-login                         |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 009-create-parameterization-event-category              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 010-create-parameterization-severity                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 011-create-parameterization-media-type                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 012-create-parameterization-sound-pattern               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 013-create-parameterization-event-type                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 014-create-parameterization-status-category             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 015-create-parameterization-status                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 016-create-parameterization-status-transition           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 017-create-device-management-device                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 018-create-device-management-device-assignment          |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 019-create-device-management-device-config              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 020-create-device-management-device-config-history      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 021-create-telemetry-service-event                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 022-create-telemetry-service-evidence                   |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 023-create-telemetry-service-alert-log                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 024-create-monitoring-notification                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 025-create-security-user-status-audit                   |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 026-create-device-management-device-status-audit        |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 027-create-telemetry-service-event-status-audit         |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 028-create-device-management-device-config-status-audit |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 029-create-monitoring-notification-status-audit         |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | JuanCarlos       | 030-create-security-refresh-token                       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | JuanCarlos       | 031-create-security-email-verification                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 032-create-device-provisioning-token                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 033-create-device-provisioning-audit                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 034-create-parameterization-global-config               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 035-create-parameterization-global-config-history       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | SomnGuard        | 036-create-monitoring-notification-template             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 037-create-monitoring-device-token                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/03_tables/0000changelog.yaml             | CristianJPalma   | 038-create-monitoring-user-notification-preference      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 001-fk-security-feature-module                          |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 002-fk-security-role-feature                            |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 003-fk-security-user-role                               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 004-fk-security-password-reset-request                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 005-fk-security-audit-login                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 006-fk-parameterization-event-type                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 007-fk-parameterization-status                          |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 008-fk-parameterization-status-transition               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 009-fk-device-management-assignment                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 010-fk-device-management-config                         |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 011-fk-device-management-config-history                 |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 012-fk-telemetry-service-event                          |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 013-fk-telemetry-service-evidence                       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 014-fk-telemetry-service-alert-log                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 015-fk-monitoring-notification                          |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 016-fk-status-audit-tables                              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | JuanCarlos       | 017-fk-security-refresh-token                           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | JuanCarlos       | 018-fk-security-email-verification                      |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 019-alter-device-claim-provisioning                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 020-fk-device-provisioning                              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 021-alter-device-claim-public                           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 022-alter-device-config-version                         |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 023-alter-monitoring-notification-hu009                 |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/04_alter/0000changelog.yaml              | CristianJPalma   | 024-fk-monitoring-push                                  |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/06_materialized_views/0000changelog.yaml | CristianJPalma   | 001-create-analytics-v-event-timeline                   |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/06_materialized_views/0000changelog.yaml | CristianJPalma   | 002-create-analytics-v-metrics-daily                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 001-create-security-indexes                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 002-create-parameterization-indexes                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 003-create-device-management-indexes                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 004-create-telemetry-service-indexes                    |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 005-create-monitoring-indexes                           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 006-create-analytics-indexes                            |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 007-device-assignment-user-unique                       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 01_ddl/10_indexes/0000changelog.yaml            | CristianJPalma   | 008-monitoring-push-indexes                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 001-insert-event-category                               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 002-insert-severity                                     |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 003-insert-media-type                                   |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 004-insert-sound-pattern                                |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 005-insert-event-type                                   |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 006-insert-status-category                              |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 007-insert-status                                       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 008-insert-status-transition                            |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 009-insert-security-roles                               |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 010-insert-security-modules                             |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 011-insert-security-features                            |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 012-insert-security-role-feature                        |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 013-insert-global-config-seed                           |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+| 5907053642    | 11/28/26, 11:04 PM | 02_dml/00_inserts/0000changelog.yaml            | CristianJPalma   | 014-insert-notification-templates                       |     |
++---------------+--------------------+-------------------------------------------------+------------------+---------------------------------------------------------+-----+
+
+Liquibase command 'history' was executed successfully.
+
+=== 8. Preview rollback SQL ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-527be9cf6df1 Creating 
+ Container somnguard-rollback-test-liquibase-run-527be9cf6df1 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:04:45 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+-- Lock Database
+UPDATE public.databasechangeloglock SET LOCKED = TRUE, LOCKEDBY = 'f7ba453e8eef (172.22.0.3)', LOCKGRANTED = NOW() WHERE ID = 1 AND LOCKED = FALSE;
+
+-- *********************************************************************
+-- Rollback 92 Change(s) Script
+-- *********************************************************************
+-- Change Log: changelog/changelog-master.yaml
+-- Ran at: 11/28/26, 11:04 PM
+-- Against: somnguard_test_user@jdbc:postgresql://postgres:5432/somnguard_test
+-- Liquibase version: 4.33.0
+-- *********************************************************************
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::014-insert-notification-templates::CristianJPalma
+DELETE FROM monitoring.notification_template
+WHERE code IN ('EV-SOM-05.critical.push', 'EV-SOM-05.critical.in_app',
+               'EV-DIS-02.critical.push', 'EV-DIS-02.critical.in_app',
+               'EV-DIS-04.critical.push', 'EV-DIS-04.critical.in_app',
+               'EV-CIN-01.critical.push', 'EV-CIN-01.critical.in_app',
+               'EV-CIN-02.critical.push', 'EV-CIN-02.critical.in_app');
+
+DELETE FROM public.databasechangelog WHERE ID = '014-insert-notification-templates' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::013-insert-global-config-seed::CristianJPalma
+-- Rollback del seed 013: solo borra la fila singleton si sigue en versión 1 (estado seed).
+-- Si la API ya bumpeó (version > 1), no se toca para no destruir historial operativo.
+DELETE FROM parameterization.global_config WHERE id = 1 AND version = 1;
+
+DELETE FROM public.databasechangelog WHERE ID = '013-insert-global-config-seed' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::012-insert-security-role-feature::CristianJPalma
+DELETE FROM security.role_feature WHERE role_id IN (SELECT id FROM security.role WHERE code IN ('admin', 'user'));
+
+DELETE FROM public.databasechangelog WHERE ID = '012-insert-security-role-feature' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::011-insert-security-features::CristianJPalma
+DELETE FROM security.feature WHERE code IN (
+    'user.read', 'user.write', 'user.delete', 'user.own_read', 'user.own_write',
+    'role.read', 'role.write', 'role.assign',
+    'audit.read',
+    'device.read', 'device.write', 'device.assign', 'device.config_read', 'device.config_write',
+    'device.provision', 'device.claim',
+    'event.read', 'event.ingest', 'alert.read',
+    'notification.read', 'notification.send',
+    'analytics.read', 'analytics.generate',
+    'catalog.read', 'catalog.write'
+);
+
+DELETE FROM public.databasechangelog WHERE ID = '011-insert-security-features' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::010-insert-security-modules::CristianJPalma
+DELETE FROM security.module WHERE code IN ('security', 'device_management', 'telemetry', 'monitoring', 'analytics', 'parameterization');
+
+DELETE FROM public.databasechangelog WHERE ID = '010-insert-security-modules' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::009-insert-security-roles::CristianJPalma
+DELETE FROM security.role WHERE code IN ('admin', 'user');
+
+DELETE FROM public.databasechangelog WHERE ID = '009-insert-security-roles' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::008-insert-status-transition::CristianJPalma
+DELETE FROM parameterization.status_transition WHERE from_status LIKE 'DEVICE_%' OR from_status LIKE 'EVENT_%' OR from_status LIKE 'USER_%' OR from_status LIKE 'DEVICE_CONFIG_%' OR from_status LIKE 'NOTIFICATION_%';
+
+DELETE FROM public.databasechangelog WHERE ID = '008-insert-status-transition' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::007-insert-status::CristianJPalma
+DELETE FROM parameterization.status WHERE code LIKE 'DEVICE_%' OR code LIKE 'EVENT_%' OR code LIKE 'USER_%' OR code LIKE 'DEVICE_CONFIG_%' OR code LIKE 'NOTIFICATION_%';
+
+DELETE FROM public.databasechangelog WHERE ID = '007-insert-status' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::006-insert-status-category::CristianJPalma
+DELETE FROM parameterization.status_category WHERE code IN ('ACTIVE', 'INACTIVE', 'PENDING', 'ERROR', 'ARCHIVED');
+
+DELETE FROM public.databasechangelog WHERE ID = '006-insert-status-category' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::005-insert-event-type::CristianJPalma
+DELETE FROM parameterization.event_type WHERE code LIKE 'EV-%';
+
+DELETE FROM public.databasechangelog WHERE ID = '005-insert-event-type' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::004-insert-sound-pattern::CristianJPalma
+DELETE FROM parameterization.sound_pattern WHERE code IN ('AS-01', 'AS-02', 'AS-03', 'AS-04', 'AS-05', 'AS-06', 'AS-07', 'AS-08', 'AS-09');
+
+DELETE FROM public.databasechangelog WHERE ID = '004-insert-sound-pattern' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::003-insert-media-type::CristianJPalma
+DELETE FROM parameterization.media_type WHERE code IN ('image_jpeg', 'video_mp4');
+
+DELETE FROM public.databasechangelog WHERE ID = '003-insert-media-type' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::002-insert-severity::CristianJPalma
+DELETE FROM parameterization.severity WHERE code IN ('info', 'warning', 'high', 'critical');
+
+DELETE FROM public.databasechangelog WHERE ID = '002-insert-severity' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 02_dml/00_inserts/0000changelog.yaml::001-insert-event-category::CristianJPalma
+DELETE FROM parameterization.event_category WHERE code IN ('SOMNOLENCE', 'DISTRACTION', 'SEATBELT', 'SYSTEM');
+
+DELETE FROM public.databasechangelog WHERE ID = '001-insert-event-category' AND AUTHOR = 'CristianJPalma' AND FILENAME = '02_dml/00_inserts/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::008-monitoring-push-indexes::CristianJPalma
+DROP INDEX IF EXISTS ix_device_token_user_id;
+
+DROP INDEX IF EXISTS ix_notification_template_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '008-monitoring-push-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::007-device-assignment-user-unique::CristianJPalma
+DROP INDEX IF EXISTS device_management.uq_device_assignment_user_active;
+
+DELETE FROM public.databasechangelog WHERE ID = '007-device-assignment-user-unique' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::006-create-analytics-indexes::CristianJPalma
+DROP INDEX IF EXISTS idx_v_metrics_daily_user_date;
+
+DROP INDEX IF EXISTS idx_v_metrics_daily_date_device;
+
+DROP INDEX IF EXISTS idx_v_event_timeline_severity;
+
+DROP INDEX IF EXISTS idx_v_event_timeline_event_type;
+
+DROP INDEX IF EXISTS idx_v_event_timeline_device_time;
+
+DELETE FROM public.databasechangelog WHERE ID = '006-create-analytics-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::005-create-monitoring-indexes::CristianJPalma
+DROP INDEX IF EXISTS idx_notification_status_active;
+
+DROP INDEX IF EXISTS idx_notification_user_time;
+
+DROP INDEX IF EXISTS ix_notification_alert_log_id;
+
+DROP INDEX IF EXISTS ix_notification_user_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '005-create-monitoring-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::004-create-telemetry-service-indexes::CristianJPalma
+DROP INDEX IF EXISTS idx_alert_log_triggered_at;
+
+DROP INDEX IF EXISTS idx_event_status_active;
+
+DROP INDEX IF EXISTS idx_event_occurred_at;
+
+DROP INDEX IF EXISTS idx_event_type_severity;
+
+DROP INDEX IF EXISTS idx_event_device_time;
+
+DROP INDEX IF EXISTS ix_alert_log_device_id;
+
+DROP INDEX IF EXISTS ix_alert_log_severity_id;
+
+DROP INDEX IF EXISTS ix_alert_log_sound_pattern_id;
+
+DROP INDEX IF EXISTS ix_alert_log_event_id;
+
+DROP INDEX IF EXISTS ix_evidence_media_type_id;
+
+DROP INDEX IF EXISTS ix_evidence_event_id;
+
+DROP INDEX IF EXISTS ix_event_sound_pattern_id;
+
+DROP INDEX IF EXISTS ix_event_severity_id;
+
+DROP INDEX IF EXISTS ix_event_event_type_id;
+
+DROP INDEX IF EXISTS ix_event_device_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '004-create-telemetry-service-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::003-create-device-management-indexes::CristianJPalma
+DROP INDEX IF EXISTS idx_device_heartbeat;
+
+DROP INDEX IF EXISTS idx_device_status_active;
+
+DROP INDEX IF EXISTS idx_device_serial_active;
+
+DROP INDEX IF EXISTS ix_device_config_history_config_id;
+
+DROP INDEX IF EXISTS ix_device_config_device_id;
+
+DROP INDEX IF EXISTS ix_device_assignment_user_id;
+
+DROP INDEX IF EXISTS ix_device_assignment_device_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '003-create-device-management-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::002-create-parameterization-indexes::CristianJPalma
+DROP INDEX IF EXISTS ix_event_type_status_active;
+
+DROP INDEX IF EXISTS ix_sound_pattern_code_active;
+
+DROP INDEX IF EXISTS ix_media_type_code_active;
+
+DROP INDEX IF EXISTS ix_severity_code_active;
+
+DROP INDEX IF EXISTS ix_event_category_code_active;
+
+DROP INDEX IF EXISTS ix_status_transition_from;
+
+DROP INDEX IF EXISTS ix_status_entity_type;
+
+DROP INDEX IF EXISTS ix_status_category;
+
+DROP INDEX IF EXISTS ix_event_type_sound_pattern;
+
+DROP INDEX IF EXISTS ix_event_type_severity;
+
+DROP INDEX IF EXISTS ix_event_type_category;
+
+DELETE FROM public.databasechangelog WHERE ID = '002-create-parameterization-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/10_indexes/0000changelog.yaml::001-create-security-indexes::CristianJPalma
+DROP INDEX IF EXISTS ix_module_code;
+
+DROP INDEX IF EXISTS ix_role_code_active;
+
+DROP INDEX IF EXISTS ix_user_email_active;
+
+DROP INDEX IF EXISTS ix_audit_login_user_id;
+
+DROP INDEX IF EXISTS ix_password_reset_request_user_id;
+
+DROP INDEX IF EXISTS ix_user_role_role_id;
+
+DROP INDEX IF EXISTS ix_user_role_user_id;
+
+DROP INDEX IF EXISTS ix_role_feature_feature_id;
+
+DROP INDEX IF EXISTS ix_role_feature_role_id;
+
+DROP INDEX IF EXISTS ix_feature_module_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '001-create-security-indexes' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/10_indexes/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/06_materialized_views/0000changelog.yaml::002-create-analytics-v-metrics-daily::CristianJPalma
+DROP MATERIALIZED VIEW IF EXISTS analytics.v_metrics_daily;
+
+DELETE FROM public.databasechangelog WHERE ID = '002-create-analytics-v-metrics-daily' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/06_materialized_views/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/06_materialized_views/0000changelog.yaml::001-create-analytics-v-event-timeline::CristianJPalma
+DROP MATERIALIZED VIEW IF EXISTS analytics.v_event_timeline;
+
+DELETE FROM public.databasechangelog WHERE ID = '001-create-analytics-v-event-timeline' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/06_materialized_views/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::024-fk-monitoring-push::CristianJPalma
+ALTER TABLE monitoring.user_notification_preference DROP CONSTRAINT IF EXISTS fk_user_notification_preference_user;
+
+ALTER TABLE monitoring.device_token DROP CONSTRAINT IF EXISTS fk_device_token_user;
+
+ALTER TABLE monitoring.notification DROP CONSTRAINT IF EXISTS fk_notification_template;
+
+DELETE FROM public.databasechangelog WHERE ID = '024-fk-monitoring-push' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::023-alter-monitoring-notification-hu009::CristianJPalma
+DROP INDEX IF EXISTS idx_notification_next_retry;
+
+ALTER TABLE monitoring.notification DROP CONSTRAINT IF EXISTS ck_notification_retry_max;
+
+ALTER TABLE monitoring.notification DROP COLUMN IF EXISTS provider_message_id;
+
+ALTER TABLE monitoring.notification DROP COLUMN IF EXISTS next_retry_at;
+
+ALTER TABLE monitoring.notification DROP COLUMN IF EXISTS template_id;
+
+DELETE FROM public.databasechangelog WHERE ID = '023-alter-monitoring-notification-hu009' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::022-alter-device-config-version::CristianJPalma
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS ck_device_pending_config_update;
+
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS ck_device_applied_config_version;
+
+DROP INDEX IF EXISTS device_management.idx_device_applied_config_version;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS pending_config_update;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS applied_config_version;
+
+DELETE FROM public.databasechangelog WHERE ID = '022-alter-device-config-version' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::021-alter-device-claim-public::CristianJPalma
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS uq_device_claim_code;
+
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS ck_device_claim_code_not_empty;
+
+DROP INDEX IF EXISTS device_management.idx_device_claim_code;
+
+ALTER TABLE IF EXISTS device_management.device ALTER COLUMN claim_code DROP NOT NULL;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS claim_code;
+
+ALTER TABLE device_management.device
+    ADD COLUMN IF NOT EXISTS claim_code_hash TEXT;
+
+ALTER TABLE device_management.device
+    DROP CONSTRAINT IF EXISTS ck_device_claim_hash_not_empty;
+
+ALTER TABLE device_management.device
+    ADD CONSTRAINT ck_device_claim_hash_not_empty
+    CHECK (claim_code_hash IS NULL OR claim_code_hash <> '');
+
+DELETE FROM public.databasechangelog WHERE ID = '021-alter-device-claim-public' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::020-fk-device-provisioning::CristianJPalma
+DROP INDEX IF EXISTS device_management.ix_provisioning_audit_device_id;
+
+DROP INDEX IF EXISTS device_management.ix_provisioning_audit_token_id;
+
+DROP INDEX IF EXISTS device_management.ix_device_provisioning_token_device_id;
+
+ALTER TABLE IF EXISTS device_management.device_provisioning_audit DROP CONSTRAINT IF EXISTS fk_provisioning_audit_device;
+
+ALTER TABLE IF EXISTS device_management.device_provisioning_audit DROP CONSTRAINT IF EXISTS fk_provisioning_audit_token;
+
+ALTER TABLE IF EXISTS device_management.device_provisioning_token DROP CONSTRAINT IF EXISTS fk_provisioning_token_device;
+
+DELETE FROM public.databasechangelog WHERE ID = '020-fk-device-provisioning' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::019-alter-device-claim-provisioning::CristianJPalma
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS fk_device_provisioning_token;
+
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS ck_device_claimed_after_created;
+
+ALTER TABLE IF EXISTS device_management.device DROP CONSTRAINT IF EXISTS ck_device_claim_hash_not_empty;
+
+DROP INDEX IF EXISTS device_management.idx_device_provisioning_token_id;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS provisioning_token_id;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS claimed_at;
+
+ALTER TABLE IF EXISTS device_management.device DROP COLUMN IF EXISTS claim_code_hash;
+
+DELETE FROM public.databasechangelog WHERE ID = '019-alter-device-claim-provisioning' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::018-fk-security-email-verification::JuanCarlos
+ALTER TABLE IF EXISTS security.email_verification DROP CONSTRAINT IF EXISTS fk_email_verification_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '018-fk-security-email-verification' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::017-fk-security-refresh-token::JuanCarlos
+ALTER TABLE IF EXISTS security.refresh_token DROP CONSTRAINT IF EXISTS fk_refresh_token_user;
+
+ALTER TABLE IF EXISTS security.refresh_token DROP CONSTRAINT IF EXISTS fk_refresh_token_replaced_by;
+
+DELETE FROM public.databasechangelog WHERE ID = '017-fk-security-refresh-token' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::016-fk-status-audit-tables::CristianJPalma
+ALTER TABLE monitoring.notification_status_audit DROP CONSTRAINT IF EXISTS fk_notification_status_audit_notification;
+
+ALTER TABLE device_management.device_config_status_audit DROP CONSTRAINT IF EXISTS fk_device_config_status_audit_config;
+
+ALTER TABLE telemetry_service.event_status_audit DROP CONSTRAINT IF EXISTS fk_event_status_audit_event;
+
+ALTER TABLE device_management.device_status_audit DROP CONSTRAINT IF EXISTS fk_device_status_audit_device;
+
+ALTER TABLE security.user_status_audit DROP CONSTRAINT IF EXISTS fk_user_status_audit_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '016-fk-status-audit-tables' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::015-fk-monitoring-notification::CristianJPalma
+ALTER TABLE monitoring.notification DROP CONSTRAINT IF EXISTS fk_notification_alert_log;
+
+ALTER TABLE monitoring.notification DROP CONSTRAINT IF EXISTS fk_notification_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '015-fk-monitoring-notification' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::014-fk-telemetry-service-alert-log::CristianJPalma
+ALTER TABLE telemetry_service.alert_log DROP CONSTRAINT IF EXISTS fk_alert_log_device;
+
+ALTER TABLE telemetry_service.alert_log DROP CONSTRAINT IF EXISTS fk_alert_log_severity;
+
+ALTER TABLE telemetry_service.alert_log DROP CONSTRAINT IF EXISTS fk_alert_log_sound_pattern;
+
+ALTER TABLE telemetry_service.alert_log DROP CONSTRAINT IF EXISTS fk_alert_log_event;
+
+DELETE FROM public.databasechangelog WHERE ID = '014-fk-telemetry-service-alert-log' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::013-fk-telemetry-service-evidence::CristianJPalma
+ALTER TABLE telemetry_service.evidence DROP CONSTRAINT IF EXISTS fk_evidence_media_type;
+
+ALTER TABLE telemetry_service.evidence DROP CONSTRAINT IF EXISTS fk_evidence_event;
+
+DELETE FROM public.databasechangelog WHERE ID = '013-fk-telemetry-service-evidence' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::012-fk-telemetry-service-event::CristianJPalma
+ALTER TABLE telemetry_service.event DROP CONSTRAINT IF EXISTS fk_event_sound_pattern;
+
+ALTER TABLE telemetry_service.event DROP CONSTRAINT IF EXISTS fk_event_severity;
+
+ALTER TABLE telemetry_service.event DROP CONSTRAINT IF EXISTS fk_event_event_type;
+
+ALTER TABLE telemetry_service.event DROP CONSTRAINT IF EXISTS fk_event_device;
+
+DELETE FROM public.databasechangelog WHERE ID = '012-fk-telemetry-service-event' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::011-fk-device-management-config-history::CristianJPalma
+ALTER TABLE device_management.device_config_history DROP CONSTRAINT IF EXISTS fk_device_config_history_config;
+
+DELETE FROM public.databasechangelog WHERE ID = '011-fk-device-management-config-history' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::010-fk-device-management-config::CristianJPalma
+ALTER TABLE device_management.device_config DROP CONSTRAINT IF EXISTS fk_device_config_device;
+
+DELETE FROM public.databasechangelog WHERE ID = '010-fk-device-management-config' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::009-fk-device-management-assignment::CristianJPalma
+ALTER TABLE device_management.device_assignment DROP CONSTRAINT IF EXISTS fk_device_assignment_user;
+
+ALTER TABLE device_management.device_assignment DROP CONSTRAINT IF EXISTS fk_device_assignment_device;
+
+DELETE FROM public.databasechangelog WHERE ID = '009-fk-device-management-assignment' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::008-fk-parameterization-status-transition::CristianJPalma
+ALTER TABLE parameterization.status_transition DROP CONSTRAINT IF EXISTS fk_status_transition_to_status;
+
+ALTER TABLE parameterization.status_transition DROP CONSTRAINT IF EXISTS fk_status_transition_from_status;
+
+DELETE FROM public.databasechangelog WHERE ID = '008-fk-parameterization-status-transition' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::007-fk-parameterization-status::CristianJPalma
+ALTER TABLE parameterization.status DROP CONSTRAINT IF EXISTS fk_status_status_category;
+
+DELETE FROM public.databasechangelog WHERE ID = '007-fk-parameterization-status' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::006-fk-parameterization-event-type::CristianJPalma
+ALTER TABLE parameterization.event_type DROP CONSTRAINT IF EXISTS fk_event_type_sound_pattern;
+
+ALTER TABLE parameterization.event_type DROP CONSTRAINT IF EXISTS fk_event_type_severity;
+
+ALTER TABLE parameterization.event_type DROP CONSTRAINT IF EXISTS fk_event_type_category;
+
+DELETE FROM public.databasechangelog WHERE ID = '006-fk-parameterization-event-type' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::005-fk-security-audit-login::CristianJPalma
+ALTER TABLE security.audit_login DROP CONSTRAINT IF EXISTS fk_audit_login_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '005-fk-security-audit-login' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::004-fk-security-password-reset-request::CristianJPalma
+ALTER TABLE security.password_reset_request DROP CONSTRAINT IF EXISTS fk_password_reset_request_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '004-fk-security-password-reset-request' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::003-fk-security-user-role::CristianJPalma
+ALTER TABLE security.user_role DROP CONSTRAINT IF EXISTS fk_user_role_role;
+
+ALTER TABLE security.user_role DROP CONSTRAINT IF EXISTS fk_user_role_user;
+
+DELETE FROM public.databasechangelog WHERE ID = '003-fk-security-user-role' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::002-fk-security-role-feature::CristianJPalma
+ALTER TABLE security.role_feature DROP CONSTRAINT IF EXISTS fk_role_feature_feature;
+
+ALTER TABLE security.role_feature DROP CONSTRAINT IF EXISTS fk_role_feature_role;
+
+DELETE FROM public.databasechangelog WHERE ID = '002-fk-security-role-feature' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/04_alter/0000changelog.yaml::001-fk-security-feature-module::CristianJPalma
+ALTER TABLE security.feature DROP CONSTRAINT IF EXISTS fk_feature_module;
+
+DELETE FROM public.databasechangelog WHERE ID = '001-fk-security-feature-module' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/04_alter/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::038-create-monitoring-user-notification-preference::CristianJPalma
+DROP TABLE IF EXISTS monitoring.user_notification_preference CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '038-create-monitoring-user-notification-preference' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::037-create-monitoring-device-token::CristianJPalma
+DROP INDEX IF EXISTS idx_device_token_user_active;
+
+DROP INDEX IF EXISTS uq_device_token_token;
+
+DROP TABLE IF EXISTS monitoring.device_token CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '037-create-monitoring-device-token' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::036-create-monitoring-notification-template::SomnGuard
+DROP INDEX IF EXISTS idx_notification_template_code;
+
+DROP INDEX IF EXISTS idx_notification_template_lookup;
+
+DROP TABLE IF EXISTS monitoring.notification_template CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '036-create-monitoring-notification-template' AND AUTHOR = 'SomnGuard' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::035-create-parameterization-global-config-history::CristianJPalma
+DROP TABLE IF EXISTS parameterization.global_config_history CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '035-create-parameterization-global-config-history' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::034-create-parameterization-global-config::CristianJPalma
+DROP TABLE IF EXISTS parameterization.global_config CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '034-create-parameterization-global-config' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::033-create-device-provisioning-audit::CristianJPalma
+DROP TABLE IF EXISTS device_management.device_provisioning_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '033-create-device-provisioning-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::032-create-device-provisioning-token::CristianJPalma
+DROP TABLE IF EXISTS device_management.device_provisioning_token CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '032-create-device-provisioning-token' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::031-create-security-email-verification::JuanCarlos
+DROP TABLE IF EXISTS security.email_verification CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '031-create-security-email-verification' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::030-create-security-refresh-token::JuanCarlos
+DROP TABLE IF EXISTS security.refresh_token CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '030-create-security-refresh-token' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::029-create-monitoring-notification-status-audit::CristianJPalma
+DROP INDEX IF EXISTS idx_notification_status_audit_notif_time;
+
+DROP TABLE IF EXISTS monitoring.notification_status_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '029-create-monitoring-notification-status-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::028-create-device-management-device-config-status-audit::CristianJPalma
+DROP INDEX IF EXISTS idx_device_config_status_audit_config_time;
+
+DROP TABLE IF EXISTS device_management.device_config_status_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '028-create-device-management-device-config-status-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::027-create-telemetry-service-event-status-audit::CristianJPalma
+DROP INDEX IF EXISTS idx_event_status_audit_event_time;
+
+DROP TABLE IF EXISTS telemetry_service.event_status_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '027-create-telemetry-service-event-status-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::026-create-device-management-device-status-audit::CristianJPalma
+DROP INDEX IF EXISTS idx_device_status_audit_device_time;
+
+DROP TABLE IF EXISTS device_management.device_status_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '026-create-device-management-device-status-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::025-create-security-user-status-audit::CristianJPalma
+DROP INDEX IF EXISTS idx_user_status_audit_user_time;
+
+DROP TABLE IF EXISTS security.user_status_audit CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '025-create-security-user-status-audit' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::024-create-monitoring-notification::CristianJPalma
+DROP INDEX IF EXISTS idx_notification_status_active;
+
+DROP INDEX IF EXISTS idx_notification_alert_log;
+
+DROP INDEX IF EXISTS idx_notification_user_time;
+
+DROP TABLE IF EXISTS monitoring.notification CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '024-create-monitoring-notification' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::023-create-telemetry-service-alert-log::CristianJPalma
+DROP INDEX IF EXISTS idx_alert_log_severity;
+
+DROP INDEX IF EXISTS idx_alert_log_triggered_at;
+
+DROP INDEX IF EXISTS idx_alert_log_device_id;
+
+DROP INDEX IF EXISTS idx_alert_log_event_id;
+
+DROP TABLE IF EXISTS telemetry_service.alert_log CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '023-create-telemetry-service-alert-log' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::022-create-telemetry-service-evidence::CristianJPalma
+DROP INDEX IF EXISTS idx_evidence_media_type;
+
+DROP INDEX IF EXISTS idx_evidence_event_id;
+
+DROP TABLE IF EXISTS telemetry_service.evidence CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '022-create-telemetry-service-evidence' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::021-create-telemetry-service-event::CristianJPalma
+DROP INDEX IF EXISTS idx_event_status_active;
+
+DROP INDEX IF EXISTS idx_event_occurred_at;
+
+DROP INDEX IF EXISTS idx_event_type_severity;
+
+DROP INDEX IF EXISTS idx_event_device_time;
+
+DROP TABLE IF EXISTS telemetry_service.event CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '021-create-telemetry-service-event' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::020-create-device-management-device-config-history::CristianJPalma
+DROP INDEX IF EXISTS idx_device_config_history_created_at;
+
+DROP INDEX IF EXISTS idx_device_config_history_config_id;
+
+DROP TABLE IF EXISTS device_management.device_config_history CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '020-create-device-management-device-config-history' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::019-create-device-management-device-config::CristianJPalma
+DROP INDEX IF EXISTS idx_device_config_status_active;
+
+DROP TABLE IF EXISTS device_management.device_config CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '019-create-device-management-device-config' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::018-create-device-management-device-assignment::CristianJPalma
+DROP INDEX IF EXISTS idx_device_assignment_user_id;
+
+DROP INDEX IF EXISTS idx_device_assignment_device_id;
+
+DROP TABLE IF EXISTS device_management.device_assignment CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '018-create-device-management-device-assignment' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::017-create-device-management-device::CristianJPalma
+DROP INDEX IF EXISTS idx_device_heartbeat;
+
+DROP INDEX IF EXISTS idx_device_status_active;
+
+DROP INDEX IF EXISTS idx_device_serial_active;
+
+DROP TABLE IF EXISTS device_management.device CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '017-create-device-management-device' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::016-create-parameterization-status-transition::CristianJPalma
+DROP INDEX IF EXISTS idx_status_transition_from;
+
+DROP TABLE IF EXISTS parameterization.status_transition CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '016-create-parameterization-status-transition' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::015-create-parameterization-status::CristianJPalma
+DROP INDEX IF EXISTS idx_status_entity_type;
+
+DROP INDEX IF EXISTS idx_status_category;
+
+DROP TABLE IF EXISTS parameterization.status CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '015-create-parameterization-status' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::014-create-parameterization-status-category::CristianJPalma
+DROP INDEX IF EXISTS idx_status_category_sort;
+
+DROP TABLE IF EXISTS parameterization.status_category CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '014-create-parameterization-status-category' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::013-create-parameterization-event-type::CristianJPalma
+DROP INDEX IF EXISTS idx_event_type_status_active;
+
+DROP INDEX IF EXISTS idx_event_type_category;
+
+DROP TABLE IF EXISTS parameterization.event_type CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '013-create-parameterization-event-type' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::012-create-parameterization-sound-pattern::CristianJPalma
+DROP INDEX IF EXISTS idx_sound_pattern_code_active;
+
+DROP TABLE IF EXISTS parameterization.sound_pattern CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '012-create-parameterization-sound-pattern' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::011-create-parameterization-media-type::CristianJPalma
+DROP INDEX IF EXISTS idx_media_type_code_active;
+
+DROP TABLE IF EXISTS parameterization.media_type CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '011-create-parameterization-media-type' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::010-create-parameterization-severity::CristianJPalma
+DROP INDEX IF EXISTS idx_severity_code_active;
+
+DROP TABLE IF EXISTS parameterization.severity CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '010-create-parameterization-severity' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::009-create-parameterization-event-category::CristianJPalma
+DROP INDEX IF EXISTS idx_event_category_code_active;
+
+DROP TABLE IF EXISTS parameterization.event_category CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '009-create-parameterization-event-category' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::008-create-security-audit-login::CristianJPalma
+DROP INDEX IF EXISTS idx_audit_login_attempted_at;
+
+DROP INDEX IF EXISTS idx_audit_login_email_attempted;
+
+DROP INDEX IF EXISTS idx_audit_login_user_id;
+
+DROP TABLE IF EXISTS security.audit_login CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '008-create-security-audit-login' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::007-create-security-password-reset-request::CristianJPalma
+DROP INDEX IF EXISTS idx_password_reset_request_token_hash;
+
+DROP INDEX IF EXISTS idx_password_reset_request_user_id;
+
+DROP TABLE IF EXISTS security.password_reset_request CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '007-create-security-password-reset-request' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::006-create-security-user-role::CristianJPalma
+DROP INDEX IF EXISTS idx_user_role_role_id;
+
+DROP INDEX IF EXISTS idx_user_role_user_id;
+
+DROP TABLE IF EXISTS security.user_role CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '006-create-security-user-role' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::005-create-security-role-feature::CristianJPalma
+DROP INDEX IF EXISTS idx_role_feature_feature_id;
+
+DROP INDEX IF EXISTS idx_role_feature_role_id;
+
+DROP TABLE IF EXISTS security.role_feature CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '005-create-security-role-feature' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::004-create-security-feature::CristianJPalma
+DROP INDEX IF EXISTS idx_feature_module_id;
+
+DROP TABLE IF EXISTS security.feature CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '004-create-security-feature' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::003-create-security-module::CristianJPalma
+DROP INDEX IF EXISTS idx_module_code;
+
+DROP TABLE IF EXISTS security.module CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '003-create-security-module' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::002-create-security-role::CristianJPalma
+DROP INDEX IF EXISTS idx_role_code_active;
+
+DROP TABLE IF EXISTS security.role CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '002-create-security-role' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/03_tables/0000changelog.yaml::001-create-security-user::CristianJPalma
+DROP INDEX IF EXISTS idx_user_status_active;
+
+DROP INDEX IF EXISTS idx_user_email_active;
+
+DROP TABLE IF EXISTS security."user" CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '001-create-security-user' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/03_tables/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::006-create-analytics-schema::CristianJPalma
+DROP SCHEMA IF EXISTS analytics CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '006-create-analytics-schema' AND AUTHOR = 'CristianJPalma' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::005-create-monitoring-schema::JuanCarlos
+DROP SCHEMA IF EXISTS monitoring CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '005-create-monitoring-schema' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::004-create-telemetry-service-schema::JuanCarlos
+DROP SCHEMA IF EXISTS telemetry_service CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '004-create-telemetry-service-schema' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::003-create-device-management-schema::JuanCarlos
+DROP SCHEMA IF EXISTS device_management CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '003-create-device-management-schema' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::002-create-parameterization-schema::JuanCarlos
+DROP SCHEMA IF EXISTS parameterization CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '002-create-parameterization-schema' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Rolling Back ChangeSet: 01_ddl/01_schemas/0000changelog.yaml::001-create-security-schema::JuanCarlos
+DROP SCHEMA IF EXISTS security CASCADE;
+
+DELETE FROM public.databasechangelog WHERE ID = '001-create-security-schema' AND AUTHOR = 'JuanCarlos' AND FILENAME = '01_ddl/01_schemas/0000changelog.yaml';
+
+-- Release Database Lock
+UPDATE public.databasechangeloglock SET LOCKED = FALSE, LOCKEDBY = NULL, LOCKGRANTED = NULL WHERE ID = 1;
+
+Liquibase command 'rollback-count-sql' was executed successfully.
+[OK] rollback-count-sql
+
+=== 9. Ejecutando rollback de 92 changesets ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-7b9a4d6c0d3e Creating 
+ Container somnguard-rollback-test-liquibase-run-7b9a4d6c0d3e Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:05:13 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::014-insert-notification-templates::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::013-insert-global-config-seed::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::012-insert-security-role-feature::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::011-insert-security-features::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::010-insert-security-modules::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::009-insert-security-roles::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::008-insert-status-transition::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::007-insert-status::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::006-insert-status-category::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::005-insert-event-type::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::004-insert-sound-pattern::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::003-insert-media-type::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::002-insert-severity::CristianJPalma
+Rolling Back Changeset: 02_dml/00_inserts/0000changelog.yaml::001-insert-event-category::CristianJPalma
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::008-monitoring-push-indexes::CristianJPalma
+index "ix_device_token_user_id" does not exist, skipping
+index "ix_notification_template_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::007-device-assignment-user-unique::CristianJPalma
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::006-create-analytics-indexes::CristianJPalma
+index "idx_v_metrics_daily_user_date" does not exist, skipping
+index "idx_v_metrics_daily_date_device" does not exist, skipping
+index "idx_v_event_timeline_severity" does not exist, skipping
+index "idx_v_event_timeline_event_type" does not exist, skipping
+index "idx_v_event_timeline_device_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::005-create-monitoring-indexes::CristianJPalma
+index "idx_notification_status_active" does not exist, skipping
+index "idx_notification_user_time" does not exist, skipping
+index "ix_notification_alert_log_id" does not exist, skipping
+index "ix_notification_user_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::004-create-telemetry-service-indexes::CristianJPalma
+index "idx_alert_log_triggered_at" does not exist, skipping
+index "idx_event_status_active" does not exist, skipping
+index "idx_event_occurred_at" does not exist, skipping
+index "idx_event_type_severity" does not exist, skipping
+index "idx_event_device_time" does not exist, skipping
+index "ix_alert_log_device_id" does not exist, skipping
+index "ix_alert_log_severity_id" does not exist, skipping
+index "ix_alert_log_sound_pattern_id" does not exist, skipping
+index "ix_alert_log_event_id" does not exist, skipping
+index "ix_evidence_media_type_id" does not exist, skipping
+index "ix_evidence_event_id" does not exist, skipping
+index "ix_event_sound_pattern_id" does not exist, skipping
+index "ix_event_severity_id" does not exist, skipping
+index "ix_event_event_type_id" does not exist, skipping
+index "ix_event_device_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::003-create-device-management-indexes::CristianJPalma
+index "idx_device_heartbeat" does not exist, skipping
+index "idx_device_status_active" does not exist, skipping
+index "idx_device_serial_active" does not exist, skipping
+index "ix_device_config_history_config_id" does not exist, skipping
+index "ix_device_config_device_id" does not exist, skipping
+index "ix_device_assignment_user_id" does not exist, skipping
+index "ix_device_assignment_device_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::002-create-parameterization-indexes::CristianJPalma
+index "ix_event_type_status_active" does not exist, skipping
+index "ix_sound_pattern_code_active" does not exist, skipping
+index "ix_media_type_code_active" does not exist, skipping
+index "ix_severity_code_active" does not exist, skipping
+index "ix_event_category_code_active" does not exist, skipping
+index "ix_status_transition_from" does not exist, skipping
+index "ix_status_entity_type" does not exist, skipping
+index "ix_status_category" does not exist, skipping
+index "ix_event_type_sound_pattern" does not exist, skipping
+index "ix_event_type_severity" does not exist, skipping
+index "ix_event_type_category" does not exist, skipping
+Rolling Back Changeset: 01_ddl/10_indexes/0000changelog.yaml::001-create-security-indexes::CristianJPalma
+index "ix_module_code" does not exist, skipping
+index "ix_role_code_active" does not exist, skipping
+index "ix_user_email_active" does not exist, skipping
+index "ix_audit_login_user_id" does not exist, skipping
+index "ix_password_reset_request_user_id" does not exist, skipping
+index "ix_user_role_role_id" does not exist, skipping
+index "ix_user_role_user_id" does not exist, skipping
+index "ix_role_feature_feature_id" does not exist, skipping
+index "ix_role_feature_role_id" does not exist, skipping
+index "ix_feature_module_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::002-create-analytics-v-metrics-daily::CristianJPalma
+Rolling Back Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::001-create-analytics-v-event-timeline::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::024-fk-monitoring-push::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::023-alter-monitoring-notification-hu009::CristianJPalma
+index "idx_notification_next_retry" does not exist, skipping
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::022-alter-device-config-version::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::021-alter-device-claim-public::CristianJPalma
+constraint "ck_device_claim_hash_not_empty" of relation "device" does not exist, skipping
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::020-fk-device-provisioning::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::019-alter-device-claim-provisioning::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::018-fk-security-email-verification::JuanCarlos
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::017-fk-security-refresh-token::JuanCarlos
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::016-fk-status-audit-tables::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::015-fk-monitoring-notification::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::014-fk-telemetry-service-alert-log::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::013-fk-telemetry-service-evidence::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::012-fk-telemetry-service-event::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::011-fk-device-management-config-history::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::010-fk-device-management-config::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::009-fk-device-management-assignment::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::008-fk-parameterization-status-transition::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::007-fk-parameterization-status::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::006-fk-parameterization-event-type::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::005-fk-security-audit-login::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::004-fk-security-password-reset-request::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::003-fk-security-user-role::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::002-fk-security-role-feature::CristianJPalma
+Rolling Back Changeset: 01_ddl/04_alter/0000changelog.yaml::001-fk-security-feature-module::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::038-create-monitoring-user-notification-preference::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::037-create-monitoring-device-token::CristianJPalma
+index "idx_device_token_user_active" does not exist, skipping
+index "uq_device_token_token" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::036-create-monitoring-notification-template::SomnGuard
+index "idx_notification_template_code" does not exist, skipping
+index "idx_notification_template_lookup" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::035-create-parameterization-global-config-history::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::034-create-parameterization-global-config::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::033-create-device-provisioning-audit::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::032-create-device-provisioning-token::CristianJPalma
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::031-create-security-email-verification::JuanCarlos
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::030-create-security-refresh-token::JuanCarlos
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::029-create-monitoring-notification-status-audit::CristianJPalma
+index "idx_notification_status_audit_notif_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::028-create-device-management-device-config-status-audit::CristianJPalma
+index "idx_device_config_status_audit_config_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::027-create-telemetry-service-event-status-audit::CristianJPalma
+index "idx_event_status_audit_event_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::026-create-device-management-device-status-audit::CristianJPalma
+index "idx_device_status_audit_device_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::025-create-security-user-status-audit::CristianJPalma
+index "idx_user_status_audit_user_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::024-create-monitoring-notification::CristianJPalma
+index "idx_notification_status_active" does not exist, skipping
+index "idx_notification_alert_log" does not exist, skipping
+index "idx_notification_user_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::023-create-telemetry-service-alert-log::CristianJPalma
+index "idx_alert_log_severity" does not exist, skipping
+index "idx_alert_log_triggered_at" does not exist, skipping
+index "idx_alert_log_device_id" does not exist, skipping
+index "idx_alert_log_event_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::022-create-telemetry-service-evidence::CristianJPalma
+index "idx_evidence_media_type" does not exist, skipping
+index "idx_evidence_event_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::021-create-telemetry-service-event::CristianJPalma
+index "idx_event_status_active" does not exist, skipping
+index "idx_event_occurred_at" does not exist, skipping
+index "idx_event_type_severity" does not exist, skipping
+index "idx_event_device_time" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::020-create-device-management-device-config-history::CristianJPalma
+index "idx_device_config_history_created_at" does not exist, skipping
+index "idx_device_config_history_config_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::019-create-device-management-device-config::CristianJPalma
+index "idx_device_config_status_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::018-create-device-management-device-assignment::CristianJPalma
+index "idx_device_assignment_user_id" does not exist, skipping
+index "idx_device_assignment_device_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::017-create-device-management-device::CristianJPalma
+index "idx_device_heartbeat" does not exist, skipping
+index "idx_device_status_active" does not exist, skipping
+index "idx_device_serial_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::016-create-parameterization-status-transition::CristianJPalma
+index "idx_status_transition_from" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::015-create-parameterization-status::CristianJPalma
+index "idx_status_entity_type" does not exist, skipping
+index "idx_status_category" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::014-create-parameterization-status-category::CristianJPalma
+index "idx_status_category_sort" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::013-create-parameterization-event-type::CristianJPalma
+index "idx_event_type_status_active" does not exist, skipping
+index "idx_event_type_category" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::012-create-parameterization-sound-pattern::CristianJPalma
+index "idx_sound_pattern_code_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::011-create-parameterization-media-type::CristianJPalma
+index "idx_media_type_code_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::010-create-parameterization-severity::CristianJPalma
+index "idx_severity_code_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::009-create-parameterization-event-category::CristianJPalma
+index "idx_event_category_code_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::008-create-security-audit-login::CristianJPalma
+index "idx_audit_login_attempted_at" does not exist, skipping
+index "idx_audit_login_email_attempted" does not exist, skipping
+index "idx_audit_login_user_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::007-create-security-password-reset-request::CristianJPalma
+index "idx_password_reset_request_token_hash" does not exist, skipping
+index "idx_password_reset_request_user_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::006-create-security-user-role::CristianJPalma
+index "idx_user_role_role_id" does not exist, skipping
+index "idx_user_role_user_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::005-create-security-role-feature::CristianJPalma
+index "idx_role_feature_feature_id" does not exist, skipping
+index "idx_role_feature_role_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::004-create-security-feature::CristianJPalma
+index "idx_feature_module_id" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::003-create-security-module::CristianJPalma
+index "idx_module_code" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::002-create-security-role::CristianJPalma
+index "idx_role_code_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/03_tables/0000changelog.yaml::001-create-security-user::CristianJPalma
+index "idx_user_status_active" does not exist, skipping
+index "idx_user_email_active" does not exist, skipping
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::006-create-analytics-schema::CristianJPalma
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::005-create-monitoring-schema::JuanCarlos
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::004-create-telemetry-service-schema::JuanCarlos
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::003-create-device-management-schema::JuanCarlos
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::002-create-parameterization-schema::JuanCarlos
+Rolling Back Changeset: 01_ddl/01_schemas/0000changelog.yaml::001-create-security-schema::JuanCarlos
+Liquibase command 'rollback-count' was executed successfully.
+[OK] rollback
+
+=== 10. Verificando DATABASECHANGELOG después del rollback ===
+Antes : 92
+Después: 0
+[OK] Todos los changesets fueron revertidos.
+
+=== 11. Re-aplicando changesets ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-6a340e696ec0 Creating 
+ Container somnguard-rollback-test-liquibase-run-6a340e696ec0 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:05:38 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::001-create-security-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::002-create-parameterization-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::003-create-device-management-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::004-create-telemetry-service-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::005-create-monitoring-schema::JuanCarlos
+Running Changeset: 01_ddl/01_schemas/0000changelog.yaml::006-create-analytics-schema::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::001-create-security-user::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::002-create-security-role::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::003-create-security-module::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::004-create-security-feature::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::005-create-security-role-feature::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::006-create-security-user-role::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::007-create-security-password-reset-request::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::008-create-security-audit-login::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::009-create-parameterization-event-category::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::010-create-parameterization-severity::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::011-create-parameterization-media-type::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::012-create-parameterization-sound-pattern::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::013-create-parameterization-event-type::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::014-create-parameterization-status-category::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::015-create-parameterization-status::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::016-create-parameterization-status-transition::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::017-create-device-management-device::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::018-create-device-management-device-assignment::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::019-create-device-management-device-config::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::020-create-device-management-device-config-history::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::021-create-telemetry-service-event::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::022-create-telemetry-service-evidence::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::023-create-telemetry-service-alert-log::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::024-create-monitoring-notification::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::025-create-security-user-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::026-create-device-management-device-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::027-create-telemetry-service-event-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::028-create-device-management-device-config-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::029-create-monitoring-notification-status-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::030-create-security-refresh-token::JuanCarlos
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::031-create-security-email-verification::JuanCarlos
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::032-create-device-provisioning-token::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::033-create-device-provisioning-audit::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::034-create-parameterization-global-config::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::035-create-parameterization-global-config-history::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::036-create-monitoring-notification-template::SomnGuard
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::037-create-monitoring-device-token::CristianJPalma
+Running Changeset: 01_ddl/03_tables/0000changelog.yaml::038-create-monitoring-user-notification-preference::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::001-fk-security-feature-module::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::002-fk-security-role-feature::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::003-fk-security-user-role::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::004-fk-security-password-reset-request::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::005-fk-security-audit-login::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::006-fk-parameterization-event-type::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::007-fk-parameterization-status::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::008-fk-parameterization-status-transition::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::009-fk-device-management-assignment::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::010-fk-device-management-config::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::011-fk-device-management-config-history::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::012-fk-telemetry-service-event::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::013-fk-telemetry-service-evidence::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::014-fk-telemetry-service-alert-log::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::015-fk-monitoring-notification::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::016-fk-status-audit-tables::CristianJPalma
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::017-fk-security-refresh-token::JuanCarlos
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::018-fk-security-email-verification::JuanCarlos
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::019-alter-device-claim-provisioning::CristianJPalma
+constraint "ck_device_claim_hash_not_empty" of relation "device" does not exist, skipping
+constraint "ck_device_claimed_after_created" of relation "device" does not exist, skipping
+constraint "fk_device_provisioning_token" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::020-fk-device-provisioning::CristianJPalma
+constraint "fk_provisioning_token_device" of relation "device_provisioning_token" does not exist, skipping
+constraint "fk_provisioning_audit_token" of relation "device_provisioning_audit" does not exist, skipping
+constraint "fk_provisioning_audit_device" of relation "device_provisioning_audit" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::021-alter-device-claim-public::CristianJPalma
+constraint "ck_device_claim_code_not_empty" of relation "device" does not exist, skipping
+constraint "uq_device_claim_code" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::022-alter-device-config-version::CristianJPalma
+constraint "ck_device_applied_config_version" of relation "device" does not exist, skipping
+constraint "ck_device_pending_config_update" of relation "device" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::023-alter-monitoring-notification-hu009::CristianJPalma
+constraint "ck_notification_retry_max" of relation "notification" does not exist, skipping
+Running Changeset: 01_ddl/04_alter/0000changelog.yaml::024-fk-monitoring-push::CristianJPalma
+Running Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::001-create-analytics-v-event-timeline::CristianJPalma
+Running Changeset: 01_ddl/06_materialized_views/0000changelog.yaml::002-create-analytics-v-metrics-daily::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::001-create-security-indexes::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::002-create-parameterization-indexes::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::003-create-device-management-indexes::CristianJPalma
+relation "idx_device_serial_active" already exists, skipping
+relation "idx_device_status_active" already exists, skipping
+relation "idx_device_heartbeat" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::004-create-telemetry-service-indexes::CristianJPalma
+relation "idx_event_device_time" already exists, skipping
+relation "idx_event_type_severity" already exists, skipping
+relation "idx_event_occurred_at" already exists, skipping
+relation "idx_event_status_active" already exists, skipping
+relation "idx_alert_log_triggered_at" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::005-create-monitoring-indexes::CristianJPalma
+relation "idx_notification_user_time" already exists, skipping
+relation "idx_notification_status_active" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::006-create-analytics-indexes::CristianJPalma
+relation "idx_v_event_timeline_device_time" already exists, skipping
+relation "idx_v_event_timeline_event_type" already exists, skipping
+relation "idx_v_event_timeline_severity" already exists, skipping
+relation "idx_v_metrics_daily_date_device" already exists, skipping
+relation "idx_v_metrics_daily_user_date" already exists, skipping
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::007-device-assignment-user-unique::CristianJPalma
+Running Changeset: 01_ddl/10_indexes/0000changelog.yaml::008-monitoring-push-indexes::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::001-insert-event-category::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::002-insert-severity::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::003-insert-media-type::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::004-insert-sound-pattern::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::005-insert-event-type::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::006-insert-status-category::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::007-insert-status::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::008-insert-status-transition::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::009-insert-security-roles::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::010-insert-security-modules::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::011-insert-security-features::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::012-insert-security-role-feature::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::013-insert-global-config-seed::CristianJPalma
+Running Changeset: 02_dml/00_inserts/0000changelog.yaml::014-insert-notification-templates::CristianJPalma
+
+UPDATE SUMMARY
+Run:                         92
+Previously run:               0
+Filtered out:                92
+-------------------------------
+Total change sets:          184
+
+
+FILTERED CHANGE SETS SUMMARY
+Context mismatch:            92
+
+Liquibase: Update has been successful. Rows affected: 171
+Liquibase command 'update' was executed successfully.
+[OK] Re-update
+
+=== 12. Verificando re-aplicación ===
+Original : 92
+Reapply  : 92
+[OK] Todos los changesets pudieron reaplicarse.
+
+=== 13. liquibase status --verbose ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-ada725e9182d Creating 
+ Container somnguard-rollback-test-liquibase-run-ada725e9182d Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:06:02 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+somnguard_test_user@jdbc:postgresql://postgres:5432/somnguard_test is up to date
+Liquibase command 'status' was executed successfully.
+
+=== 14. liquibase validate final ===
+ Container somnguard-rollback-test-postgres-1 Running 
+ Container somnguard-rollback-test-postgres-1 Waiting 
+ Container somnguard-rollback-test-postgres-1 Healthy 
+ Container somnguard-rollback-test-liquibase-run-69d2181bb418 Creating 
+ Container somnguard-rollback-test-liquibase-run-69d2181bb418 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:06:11 using Java 21.0.7 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+No validation errors found.
+Liquibase command 'validate' was executed successfully.
+
+=============================================
+ OK
+ Todos los changesets:
+   - fueron aplicados
+   - fueron revertidos
+   - fueron reaplicados
+=============================================
+
+=== Cleanup ===
+[OK] Rollback verification completada.
+[OK] Evidencia: /c/Users/rodri/OneDrive/Documentos/ChatGPT/Plan de mejoramiento/SomnGuard/somnguard-db/rollback-evidence.log
