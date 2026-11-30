@@ -1,0 +1,5 @@
+{
+  "scanner": "Gitleaks 8.30.1",
+  "scope": "all-git-refs",
+  "findings": []
+}

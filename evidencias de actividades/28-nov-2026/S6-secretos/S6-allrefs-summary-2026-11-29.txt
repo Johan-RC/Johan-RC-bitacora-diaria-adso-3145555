@@ -1,0 +1,9 @@
+Gitleaks 8.30.1 — barrido de todas las ramas remotas, 2026-11-29
+
+API: historial 21; snapshots main/develop/S5 7 cada uno. Las 21/7 coincidencias son generic-api-key en archivos de pruebas; sin hallazgos private-key en árboles versionados.
+Device: historial 0; main/develop/S5 0.
+DB: historial 0; main/develop 0.
+Docs: historial 0; main/develop 0.
+Portal: historial 0; main/develop/S5 0.
+
+Los reportes JSON contienen exclusivamente RuleID, ruta relativa, línea y commit corto. No incluyen Secret, Match, Fingerprint, datos de autor ni rutas locales. Credenciales de desarrollo ignoradas permanecen solo en la máquina local y no se subieron.

@@ -36,3 +36,14 @@ Por la regla indicada por Johan, los PR de SomnGuard deben salir de ramas basada
 - Portal: `recovery/2026-11-28-s5-coverage-develop`, base `develop` (`e872c0d`), commits `be43712` y `6091a40`.
 
 Las ramas device y portal corregidas se publicaron en `origin` el 29/11. No hay PR S5 abierto ni CI remoto de estos cambios. El Acta pide CI verde sobre `main`, criterio que queda sin resolver frente al flujo de PR autorizado por Johan; no se cambiará el destino sin instrucción del instructor. También sigue pendiente definir si `somnguard-db` requiere una métrica de cobertura aplicable. S5 no se declara cerrada.
+
+
+## CI de `main` verificado — 29/11/2026
+
+Se revisaron las últimas ejecuciones principales publicadas en `main`:
+
+- API: `CI/CD Pipeline` concluyó exitosamente en el commit `a80b4a9` (7/11; [ejecución](https://github.com/SomnGuard/somnguard-api/actions/runs/42424602578)). El flujo separado `Deploy API Production` de ese mismo commit falló ([ejecución](https://github.com/SomnGuard/somnguard-api/actions/runs/42424877214)); no es el job de CI.
+- Device: `Device CI` concluyó exitosamente en `main` el 8/11 ([ejecución](https://github.com/SomnGuard/somnguard-device/actions/runs/42535655877)).
+- Portal: `Portal CI` concluyó exitosamente en `main` el 7/11 ([ejecución](https://github.com/SomnGuard/somnguard-portal/actions/runs/42424626239)).
+
+Las ramas S5 con las mediciones nuevas siguen basadas en `develop`; todavía no tienen CI de PR. La política de ramas exige que los PR apunten a `develop`. Si el instructor interpreta que el CI de `main` debe ejecutar específicamente estos nuevos commits, esa forma de validarlo requiere aclaración. El alcance de cobertura para `somnguard-db` también queda por confirmar.

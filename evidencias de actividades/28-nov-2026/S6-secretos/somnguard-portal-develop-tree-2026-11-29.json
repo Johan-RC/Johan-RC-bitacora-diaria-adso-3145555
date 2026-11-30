@@ -1,0 +1,5 @@
+{
+  "scanner": "Gitleaks 8.30.1",
+  "scope": "tracked-tree-snapshot",
+  "findings": []
+}
