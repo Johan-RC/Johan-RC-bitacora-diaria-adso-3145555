@@ -1,49 +1,23 @@
-# S5 — cobertura, recuperación del 25/11 ejecutada el 28/11/2026
+# S5 — cobertura, recuperación del 25/11 ejecutada el 28–29/11/2026
 
-El cuadro maestro asignó S4, S5 y S6 al miércoles 25 de noviembre. El Acta 11 define para S5 cobertura de pruebas unitarias de al menos 70% por repositorio y CI verde. La medición que sigue se ejecutó el 28/11 y no se atribuye retroactivamente al día 25.
+El cuadro maestro asignó S4, S5 y S6 al 25 de noviembre. Este bloque se recuperó con actividad real el 28 y 29 de noviembre; las fechas no se retrofechan. El Acta 11 pide cobertura unitaria de al menos 70 % por repositorio y CI verde.
 
-| Repositorio | Cobertura local de líneas | Pruebas | Resultado local |
+| Repositorio | Cobertura local de líneas | Pruebas | CI remoto del PR |
 |---|---:|---:|---|
-| `somnguard-api` | **70.06%** (3,671/5,240) | 197 | JaCoCo check aprobado |
-| `somnguard-device` | **70.27%** (3,240/4,611) | 273 | `pytest --cov-fail-under=70` aprobado; Ruff limpio |
-| `somnguard-portal` | **72.01%** (2,661/3,695) | 139 | `vitest run --coverage` aprobado |
+| somnguard-api | **70,06 %** (3.671/5.240) | 197 | PR #69: build-and-test verde ([job](https://github.com/SomnGuard/somnguard-api/actions/runs/46330063964/job/141557584663)) |
+| somnguard-device | **70,27 %** (3.240/4.611) | 273 | PR #32: lint-and-test verde ([job](https://github.com/SomnGuard/somnguard-device/actions/runs/46332974579/job/141566809451)) |
+| somnguard-portal | **72,01 %** (2.661/3.695) | 139 | PR #18: build-lint-test verde ([job](https://github.com/SomnGuard/somnguard-portal/actions/runs/46332561968/job/141565499591)) |
 
-Las mediciones cubren los tres repositorios de aplicación. En `somnguard-db` se validó aplicar y revertir las migraciones Liquibase sobre un entorno aislado; el repositorio no produjo una medida de cobertura unitaria comparable. Como el criterio habla de cada repositorio de código, su inclusión y la métrica aplicable quedan por confirmar antes de declarar S5 cerrada. `somnguard-docs` no es un repositorio de código de aplicación.
+Los tres PR tienen como rama base develop, de acuerdo con la regla de flujo indicada por Johan. Se mantienen abiertos para revisión; no se fusionó ninguno. Los PR #30 y #31 de device también siguen abiertos como candidatas anteriores. El PR #32 incorpora la corrección del runtime GLES que hizo pasar el CI.
 
-## Verificaciones locales adicionales
+## Alcance pendiente de aclaración
 
-- Portal: las 139 pruebas y el gate de líneas terminaron con código 0; `npm run build`, `npm run lint` y `git diff --check` pasaron. Oxlint mantuvo advertencias informativas existentes.
-- API: el gate JaCoCo pasó; el archivo de ejecución conserva los resultados completos.
-- Device: el gate de cobertura y Ruff pasaron.
-- Base de datos: la verificación Liquibase de apply/rollback/reapply concluyó correctamente en el compose de prueba.
-- Todavía no se han confirmado CI remotos para los commits de recuperación. Una ejecución verde anterior de `main` no valida estos cambios ni demuestra que el gate esté en la rama principal.
+En somnguard-db se comprobó aplicar y revertir migraciones Liquibase en un entorno aislado, pero no se obtuvo una métrica de cobertura unitaria comparable con los tres repositorios de aplicación. Falta que el instructor confirme si somnguard-db se evalúa bajo S5 y qué métrica corresponde.
+
+El texto de S5 en el Acta solicita CI verde sobre main; el flujo de PR establecido por Johan dirige los cambios desde ramas basadas en develop hacia develop. Los tres PR actuales tienen CI verde en sus cabezas, pero eso no demuestra CI de esos commits sobre main. No se cambió el destino de ningún PR; la conciliación de ambos requisitos queda pendiente de instrucción.
 
 ## Estado
 
-S5 **cumple localmente en API, device y portal**, pero sigue **pendiente de cierre formal** hasta comprobar los CI remotos y aclarar el alcance/métrica de `somnguard-db`. Los cambios están publicados en ramas firmadas de recuperación: API `ade6dab` (`develop`), device `422ba2a` (`main`) y portal `75c98d8` (`main`). No se han abierto aún los PR de S5, por lo que no hay CI remoto de estos cambios ni integración en la rama objetivo.
+S5 **supera localmente el umbral y tiene CI de PR verde en API, device y portal**. El resultado de cobertura de somnguard-db y el criterio de CI en main siguen sujetos a aclaración. Por eso se deja evidencia técnica y no se presenta como aceptación formal cerrada.
 
-## Evidencia
-
-Los logs de pruebas y validación, reportes JaCoCo/Coverage.py/Vitest y la validación Liquibase están en esta carpeta. `baseline-s5-2026-11-28.md` conserva las cifras iniciales medidas antes de ampliar pruebas.
-
-
-## Aclaración de ramas — 29/11/2026
-
-Por la regla indicada por Johan, los PR de SomnGuard deben salir de ramas basadas en `develop` y apuntar a `develop`; no se abrirán PR hacia `QA`, `staging` ni `main`. Las ramas candidatas basadas en `main` que se habían publicado para device y portal no se usarán para revisión. Se conservaron sin modificarlas ni eliminarlas.
-
-- API: `recovery/2026-11-28-s5-coverage`, base `develop` (`0681d32`), commit `ade6dab`.
-- Device: `recovery/2026-11-28-s5-coverage-develop`, base `develop` (`d6f972f`), commit `8ae8648`.
-- Portal: `recovery/2026-11-28-s5-coverage-develop`, base `develop` (`e872c0d`), commits `be43712` y `6091a40`.
-
-Las ramas device y portal corregidas se publicaron en `origin` el 29/11. No hay PR S5 abierto ni CI remoto de estos cambios. El Acta pide CI verde sobre `main`, criterio que queda sin resolver frente al flujo de PR autorizado por Johan; no se cambiará el destino sin instrucción del instructor. También sigue pendiente definir si `somnguard-db` requiere una métrica de cobertura aplicable. S5 no se declara cerrada.
-
-
-## CI de `main` verificado — 29/11/2026
-
-Se revisaron las últimas ejecuciones principales publicadas en `main`:
-
-- API: `CI/CD Pipeline` concluyó exitosamente en el commit `a80b4a9` (7/11; [ejecución](https://github.com/SomnGuard/somnguard-api/actions/runs/42424602578)). El flujo separado `Deploy API Production` de ese mismo commit falló ([ejecución](https://github.com/SomnGuard/somnguard-api/actions/runs/42424877214)); no es el job de CI.
-- Device: `Device CI` concluyó exitosamente en `main` el 8/11 ([ejecución](https://github.com/SomnGuard/somnguard-device/actions/runs/42535655877)).
-- Portal: `Portal CI` concluyó exitosamente en `main` el 7/11 ([ejecución](https://github.com/SomnGuard/somnguard-portal/actions/runs/42424626239)).
-
-Las ramas S5 con las mediciones nuevas siguen basadas en `develop`; todavía no tienen CI de PR. La política de ramas exige que los PR apunten a `develop`. Si el instructor interpreta que el CI de `main` debe ejecutar específicamente estos nuevos commits, esa forma de validarlo requiere aclaración. El alcance de cobertura para `somnguard-db` también queda por confirmar.
+Los logs locales y reportes de cobertura continúan en esta carpeta. El registro consolidado del bloque y S4/S6 está en evidencias de actividades/25-nov-2026/S4-S6/README.md.
