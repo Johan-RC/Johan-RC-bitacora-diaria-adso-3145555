@@ -17,7 +17,7 @@ Quedan anotados cinco espacios “Captura pendiente” del manual, estados docum
 
 ## Cambio documental propuesto
 
-- Rama desde `develop`: `codex/s8-s11-doc-audit-2026-12-01`.
+- Rama desde `develop`: `docs/s8-s11-doc-audit-2026-12-01`.
 - Commit SSH firmado: `10fd7f5` — https://github.com/SomnGuard/somnguard-docs/commit/10fd7f5
 - Archivos: README del repositorio; estrategia de pruebas; README de la publicación española; informe de reconciliación S11; auditoría APA 7 S8.
 - La rama está publicada y propone cambios hacia `develop`. El conector de GitHub devolvió 403 al intentar crear el PR. No se registra un PR hasta que se complete su creación por un medio autorizado.
