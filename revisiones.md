@@ -97,3 +97,18 @@ Se publicó la rama [`codex/s5-app-cross-spawn-patch-2026-12-04`](https://github
 Se publicó desde develop la rama [codex/s6-api-test-fixtures-2026-12-04](https://github.com/SomnGuard/somnguard-api/compare/develop...codex/s6-api-test-fixtures-2026-12-04), con commit firmado eb9098b. Gitleaks v8.30.1 dio cero hallazgos en el árbol actualizado y 23 pruebas pasaron. El commit cambia solo cinco clases de prueba por datos explícitamente sintéticos; no cambia la aplicación ni reescribe historia.
 
 La integración GitHub rechazó la creación del PR con 403 Resource not accessible by integration. Por ello aún no hay PR a develop, CI de PR ni lista donde pedir revisión. Abrirlo manualmente con el enlace de comparación anterior y, cuando exista, pedir las revisiones necesarias. El escaneo local de las otras copias detectó archivos ignorados (.env/PEM y device_identity.json) que no están en Git; su contenido no se leyó y queda pendiente confirmar que sean solo datos locales de desarrollo.
+
+## Seguimiento S7 — ramas publicadas; PR pendientes (4 de diciembre de 2026)
+
+Se publicaron seis ramas basadas en `develop`. Cada comparación de GitHub muestra un commit adelantado y ninguno detrás; no hay ejecuciones CI de `push` ni estados asociados. Los seis intentos de creación de PR mediante la integración devolvieron `403 Resource not accessible by integration`. Por eso todavía no existen PR a los que se pueda asociar CI ni enviar solicitudes de revisión. Los enlaces permiten abrirlos manualmente con destino `develop`:
+
+| Repositorio | Comparación para abrir PR | Commit | Estado de revisión |
+|---|---|---|---|
+| API | [Abrir comparación](https://github.com/SomnGuard/somnguard-api/compare/develop...codex/s7-api-english-comments-2026-12-04) | `a9df189` | PR pendiente; sin solicitud posible antes de crearlo. |
+| App | [Abrir comparación](https://github.com/SomnGuard/somnguard-app/compare/develop...codex/s7-app-english-routes-comments-2026-12-04) | `7078864` | PR pendiente; revisar compatibilidad de los ocho slugs renombrados. |
+| DB | [Abrir comparación](https://github.com/SomnGuard/somnguard-db/compare/develop...codex/s7-db-english-comments-2026-12-04) | `3be2edc` | PR pendiente; sin solicitud posible antes de crearlo. |
+| Device | [Abrir comparación](https://github.com/SomnGuard/somnguard-device/compare/develop...codex/s7-device-english-comments-logs-2026-12-04) | `f0ef5d7` | PR pendiente; sin solicitud posible antes de crearlo. |
+| Portal | [Abrir comparación](https://github.com/SomnGuard/somnguard-portal/compare/develop...codex/s7-portal-english-comments-2026-12-04) | `d2a40eb` | PR pendiente; sin solicitud posible antes de crearlo. |
+| Docs | [Abrir comparación](https://github.com/SomnGuard/somnguard-docs/compare/develop...codex/s7-openapi-route-summaries-2026-12-04) | `d23a82e` | PR pendiente; sin solicitud posible antes de crearlo. |
+
+Con autorización de Johan, al crear los PR se podrán solicitar `ariel5253`, `cjsarasty456` y `javierpintod`, sujetos a disponibilidad y permisos de GitHub. La autorización no cuenta como solicitud enviada ni como revisión recibida. La evidencia técnica está en [`S7-branch-cleanup-2026-12-04.md`](./evidencias%20de%20actividades/04-dic-2026/S7/S7-branch-cleanup-2026-12-04.md).
