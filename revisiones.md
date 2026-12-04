@@ -77,3 +77,9 @@ El correo respetuoso **“Solicitud respetuosa de revisión de PR pendientes —
 - La condición del Acta para P-J1–P-J3 pide dos aprobaciones de **compañeros que no sean coautores** además del CI y la integración en `develop`. Las asignaciones actuales son a instructores; no se deben contar automáticamente como esas aprobaciones de pares.
 - P-J4–P-J7, S4, S5 y S8/S11 siguen sin revisión formal. En S5 quedan además las dos ejecuciones fallidas de device #30/#31 y la aclaración de cobertura de todos los repositorios de código.
 - El PR #15 permanece sin revisores; la interfaz no ofreció ninguno para asignar.
+
+## Actualización de solicitudes y revisiones consultada el 4 de diciembre de 2026, 06:37 (Bogotá)
+
+Con autorización de Johan, se cursó/reintentó la solicitud de los revisores `ariel5253`, `cjsarasty456` y `javierpintod` para los PR abiertos del plan. GitHub aceptó las operaciones de los seis PR `code-sena` (#29, #10, #12, #49, #50 y #51); sus listas actuales muestran a los tres usuarios. Las ocho operaciones restantes fueron rechazadas con `403 Resource not accessible by integration`: SomnGuard API #68/#69, Device #30/#31/#32, Portal #18, Docs #53 y entrega ADSO-3145555 #15. Las siete PR SomnGuard continúan mostrando a `ariel5253` y `Brayanperdomoo`; la #15 no muestra revisores. La interfaz tampoco ofrece `cjsarasty456` ni `javierpintod` en API #68, ni revisores en #15. Véase el registro de evidencia [`reviewer-request-results-2026-12-04.md`](./evidencias%20de%20actividades/04-dic-2026/GitHub/reviewer-request-results-2026-12-04.md).
+
+A las 06:37, GitHub devolvió cero revisiones presentadas en cada uno de los 14 PR. Por tanto, las solicitudes no equivalen a revisiones ni aprobaciones y no habilitan una fusión que requiera aprobación.
