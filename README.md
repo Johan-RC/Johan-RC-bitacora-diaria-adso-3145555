@@ -22,3 +22,7 @@ Codex ayudó a organizar y redactar estas entradas a partir de registros de trab
 
 Consulta [plan-maestro-actividades.md](plan-maestro-actividades.md) para el cuadro de tareas individuales de Johan, evidencias requeridas, obligatoriedad, estado conocido y fechas de control.
 
+## Corte del 4 de diciembre de 2026
+
+La actualización del corte y el detalle de revisiones están en [plan-maestro-actividades.md](plan-maestro-actividades.md) y [revisiones.md](revisiones.md). Las entradas del 2 al 4 de diciembre registran evidencia disponible y la brecha documental del día 2, sin atribuir actividad no confirmada. Los resúmenes de evidencia de esta auditoría están bajo `evidencias de actividades/04-dic-2026/`.
+
