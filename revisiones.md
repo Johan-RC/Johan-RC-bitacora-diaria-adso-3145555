@@ -91,3 +91,9 @@ El commit verificado [`83df972`](https://github.com/SomnGuard/somnguard-docs/com
 ## Seguimiento de S5 App — 4 de diciembre de 2026
 
 Se publicó la rama [`codex/s5-app-cross-spawn-patch-2026-12-04`](https://github.com/SomnGuard/somnguard-app/compare/develop...codex/s5-app-cross-spawn-patch-2026-12-04) desde `develop`, commit firmado [`685e14a`](https://github.com/SomnGuard/somnguard-app/commit/685e14a2c8c4be2a16bdaa257c77c4069a9c66d0). La petición de crear un PR a `develop` fue rechazada con `403 Resource not accessible by integration`. Por ello todavía no existe PR que agregar a la tabla, tampoco CI de PR ni solicitud de revisores para esa rama. Al abrirlo, solicitar la revisión de los instructores conforme a su disponibilidad y registrar el resultado aquí. La evidencia local y los resultados están en [`S5-app-security-and-coverage-followup-2026-12-04.md`](./evidencias%20de%20actividades/04-dic-2026/S5/S5-app-security-and-coverage-followup-2026-12-04.md).
+
+## Seguimiento S6 API — normalización de fixtures (4 de diciembre de 2026, 07:52 Bogotá)
+
+Se publicó desde develop la rama [codex/s6-api-test-fixtures-2026-12-04](https://github.com/SomnGuard/somnguard-api/compare/develop...codex/s6-api-test-fixtures-2026-12-04), con commit firmado eb9098b. Gitleaks v8.30.1 dio cero hallazgos en el árbol actualizado y 23 pruebas pasaron. El commit cambia solo cinco clases de prueba por datos explícitamente sintéticos; no cambia la aplicación ni reescribe historia.
+
+La integración GitHub rechazó la creación del PR con 403 Resource not accessible by integration. Por ello aún no hay PR a develop, CI de PR ni lista donde pedir revisión. Abrirlo manualmente con el enlace de comparación anterior y, cuando exista, pedir las revisiones necesarias. El escaneo local de las otras copias detectó archivos ignorados (.env/PEM y device_identity.json) que no están en Git; su contenido no se leyó y queda pendiente confirmar que sean solo datos locales de desarrollo.
