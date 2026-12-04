@@ -1,0 +1,6 @@
+# Estado local de SomnGuard — 4 de diciembre de 2026, 10:34 Bogotá
+- GET http://127.0.0.1:8080/actuator/health: HTTP 200, estado global UP; database, db, diskSpace, livenessState, mail, ping, readinessState y ssl están en UP.
+- Contenedores en ejecución: somnguard-db-postgres-1|Up 7 hours (healthy); somnguard-api-api-1|Up 7 hours (healthy); somnguard-api-minio-1|Up 7 hours; somnguard-api-mailhog-1|Up 7 hours.
+- Almacenamiento: imagen adobe/s3mock:4.12.4; puertos publicados 9090/tcp -> 0.0.0.0:9000; 9090/tcp -> [::]:9000. Es S3Mock de pruebas, no una instancia verificada de MinIO o SeaweedFS. No se probó carga/lectura de objetos autenticada.
+- La base existente tiene 92 filas en databasechangelog. Esto confirma el historial de migraciones de la instancia persistente actual, no el arranque desde una base vacía ni la ejecución de respaldo/restauración.
+Límite: evidencia de estado de una instancia local ya ejecutada, no de instalación limpia, recuperación, entorno productivo ni aprobación de S11.

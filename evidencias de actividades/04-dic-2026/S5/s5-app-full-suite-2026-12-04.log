@@ -1,0 +1,224 @@
+
+> somnguard@1.0.0 test
+> jest --ci --coverage --runInBand
+
+PASS src/features/screens.smoke.test.tsx
+PASS src/shared/components/SomnGuardLogo.test.tsx
+PASS src/features/profile/hooks/useAccountForm.test.tsx
+PASS src/shared/api/client.test.ts
+  ● Console
+
+    console.log
+      [apiFetch] /api/v1/auth/login -> 401: invalid
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/me -> 401: expired
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: invalid email
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: bad name
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: denied
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: not found
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: first issue
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: field issue
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: second field issue
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: invalid
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 500: https://api.local:8080/private
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 502: <html>proxy error</html>
+
+      at log (src/shared/api/client.ts:159:15)
+
+    console.log
+      [apiFetch] /api/v1/test -> 400: short text error
+
+      at log (src/shared/api/client.ts:159:15)
+
+PASS src/shared/components/components.test.tsx
+PASS src/shared/api/sessionStore.test.ts
+PASS src/features/monitoring/hooks/useMonitoring.test.tsx
+PASS src/features/auth/services/auth.service.test.ts
+PASS src/features/auth/hooks/useRegisterForm.test.tsx
+PASS src/shared/api/eventsApi.test.ts
+PASS src/features/profile/hooks/usePreferencesForm.test.tsx
+PASS src/shared/utils/eventDisplay.test.ts
+PASS src/features/monitoring/hooks/useLiveCamera.test.tsx
+PASS src/features/monitoring/services/streaming.service.test.ts
+PASS src/features/profile/hooks/useNotificationSettingsForm.test.tsx
+PASS src/shared/api/usersApi.test.ts
+PASS src/features/auth/hooks/useLoginForm.test.tsx
+PASS src/features/profile/services/profile.service.test.ts
+PASS src/shared/api/devicesApi.test.ts
+PASS src/shared/utils/validation.test.ts
+PASS src/shared/api/authApi.test.ts
+PASS src/shared/preferences/storage.test.ts
+PASS src/shared/api/session.test.ts
+---------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------
+File                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                  
+---------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------
+All files                        |   68.51 |    59.64 |   62.18 |   70.49 |                                                                                                                                                    
+ app                             |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  _layout.tsx                    |       0 |        0 |       0 |       0 | 13-35                                                                                                                                              
+  index.tsx                      |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ app/(auth)                      |       0 |      100 |       0 |       0 |                                                                                                                                                    
+  _layout.tsx                    |       0 |      100 |       0 |       0 | 4                                                                                                                                                  
+  forgot-password.tsx            |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  login.tsx                      |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  register.tsx                   |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  reset-password.tsx             |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  verify-email.tsx               |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  verify-reset-code.tsx          |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ app/(tabs)                      |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  _layout.tsx                    |       0 |        0 |       0 |       0 | 14-44                                                                                                                                              
+  history.tsx                    |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.tsx                      |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  monitoring.tsx                 |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ app/(tabs)/profile              |       0 |      100 |       0 |       0 |                                                                                                                                                    
+  _layout.tsx                    |       0 |      100 |       0 |       0 | 4                                                                                                                                                  
+  cuenta.tsx                     |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  dispositivo.tsx                |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.tsx                      |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  notificaciones.tsx             |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  preferencias.tsx               |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  privacidad-de-datos.tsx        |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  seguridad.tsx                  |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  soporte.tsx                    |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  verificar-correo.tsx           |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/auth                   |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/auth/hooks             |   91.34 |    85.33 |     100 |     100 |                                                                                                                                                    
+  useLoginForm.ts                |   96.42 |       80 |     100 |     100 | 13,38                                                                                                                                              
+  useRegisterForm.ts             |   89.47 |    86.15 |     100 |     100 | 25-26,28-29,33-34,44-45,75                                                                                                                         
+ features/auth/screens           |   72.17 |     59.3 |   56.33 |   73.12 |                                                                                                                                                    
+  ForgotPasswordScreen.tsx       |   92.85 |    77.77 |   83.33 |    92.3 | 38,48                                                                                                                                              
+  LoginScreen.tsx                |   58.33 |       50 |   28.57 |   63.63 | 25-32                                                                                                                                              
+  RegisterScreen.tsx             |   30.55 |    33.33 |   11.76 |   32.35 | 25,29-34,40-138                                                                                                                                    
+  ResetPasswordScreen.tsx        |   90.76 |    75.51 |      75 |   94.33 | 36,92,103                                                                                                                                          
+  VerifyEmailScreen.tsx          |   71.92 |    52.27 |   76.92 |   72.72 | 26-30,61-64,98-114,136                                                                                                                             
+  VerifyResetCodeScreen.tsx      |      70 |    54.54 |      75 |   70.83 | 25-29,54-55,84-100,116                                                                                                                             
+ features/auth/services          |   85.85 |     83.6 |   91.66 |   88.75 |                                                                                                                                                    
+  auth.service.ts                |   85.85 |     83.6 |   91.66 |   88.75 | 23,30,36,49,95,103,122,136,144                                                                                                                     
+ features/auth/types             |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  auth.types.ts                  |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/dashboard              |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/dashboard/screens      |   65.51 |       50 |   57.14 |   64.28 |                                                                                                                                                    
+  DashboardScreen.tsx            |   65.51 |       50 |   57.14 |   64.28 | 24-25,35-42,56-64                                                                                                                                  
+ features/device-pairing         |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  types.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/history                |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/history/screens        |   70.57 |    58.49 |   81.25 |   79.12 |                                                                                                                                                    
+  HistoryScreen.tsx              |   70.57 |    58.49 |   81.25 |   79.12 | 57-60,83-85,99-101,104-106,197-198,214-221,242-243,303-306,318,334-343,367-368,380-388,403-405,416-427,438,460-462,480-483,537,624-625,686,765,780 
+ features/monitoring             |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/monitoring/components  |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  LiveKitVideoView.tsx           |       0 |        0 |       0 |       0 | 14-31                                                                                                                                              
+  NativeLiveKitVideoView.tsx     |       0 |        0 |       0 |       0 | 19-114                                                                                                                                             
+  RelayVideoView.tsx             |       0 |        0 |       0 |       0 | 17-185                                                                                                                                             
+ features/monitoring/hooks       |   95.71 |    84.61 |   84.61 |     100 |                                                                                                                                                    
+  useLiveCamera.ts               |   94.91 |    83.33 |      75 |     100 | 47,57-67                                                                                                                                           
+  useMonitoring.ts               |     100 |      100 |     100 |     100 |                                                                                                                                                    
+ features/monitoring/screens     |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  MonitoringScreen.tsx           |       0 |        0 |       0 |       0 | 22-354                                                                                                                                             
+ features/monitoring/services    |   77.33 |    76.47 |      80 |   79.68 |                                                                                                                                                    
+  livekitRuntime.ts              |       0 |        0 |       0 |       0 | 6-31                                                                                                                                               
+  streaming.service.ts           |   93.54 |    85.24 |     100 |   98.07 | 118                                                                                                                                                
+ features/profile                |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/profile/hooks          |   98.24 |       75 |      96 |     100 |                                                                                                                                                    
+  useAccountForm.ts              |   97.82 |    73.52 |   94.11 |     100 | 13,43-65,137                                                                                                                                       
+  useNotificationSettingsForm.ts |     100 |      100 |     100 |     100 |                                                                                                                                                    
+  usePreferencesForm.ts          |     100 |      100 |     100 |     100 |                                                                                                                                                    
+ features/profile/screens        |    66.9 |    45.56 |   43.29 |   68.07 |                                                                                                                                                    
+  AccountScreen.tsx              |   38.46 |    32.25 |   15.38 |   38.46 | 43-58,64-157                                                                                                                                       
+  DeviceScreen.tsx               |      70 |    22.72 |   57.14 |      75 | 13-16,38,58-89                                                                                                                                     
+  NotificationsScreen.tsx        |    87.5 |       50 |   66.66 |    87.5 | 19                                                                                                                                                 
+  PreferencesScreen.tsx          |   44.44 |    83.33 |   26.66 |      48 | 29-44,51,84-92                                                                                                                                     
+  PrivacyScreen.tsx              |   58.33 |      100 |   28.57 |   58.33 | 19-31,37                                                                                                                                           
+  ProfileScreen.tsx              |   58.33 |     37.5 |      50 |   64.51 | 47-50,58-64,70,104-110                                                                                                                             
+  SecurityScreen.tsx             |   78.82 |    54.28 |      60 |    77.5 | 45-46,58-59,75-78,97,114-115,127,155-182                                                                                                           
+  SupportScreen.tsx              |      50 |      100 |   22.22 |      50 | 20-32,38-68                                                                                                                                        
+  VerifyNewEmailScreen.tsx       |   86.48 |       75 |   85.71 |   86.11 | 30-31,51-53                                                                                                                                        
+ features/profile/services       |   77.45 |    59.61 |   94.73 |    81.7 |                                                                                                                                                    
+  profile.service.ts             |   77.45 |    59.61 |   94.73 |    81.7 | 26-27,61-62,102,113-115,125-127,150-156,194                                                                                                        
+ features/profile/types          |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  profile.types.ts               |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/splash                 |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ features/splash/screens         |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  SplashScreen.tsx               |       0 |        0 |       0 |       0 | 30-168                                                                                                                                             
+ shared/api                      |   89.77 |    80.33 |   89.83 |   95.07 |                                                                                                                                                    
+  authApi.ts                     |   96.15 |    77.77 |     100 |     100 | 20-24,102-110                                                                                                                                      
+  client.ts                      |   89.52 |    77.19 |   83.33 |   94.31 | 83,154-155,187-188                                                                                                                                 
+  devicesApi.ts                  |     100 |    93.33 |     100 |     100 | 40,61                                                                                                                                              
+  eventsApi.ts                   |    86.5 |     77.7 |      80 |   94.05 | 141,156,160,239-241                                                                                                                                
+  session.ts                     |     100 |      100 |     100 |     100 |                                                                                                                                                    
+  sessionStore.ts                |   85.71 |    91.66 |     100 |   88.88 | 13,27                                                                                                                                              
+  usersApi.ts                    |     100 |    81.81 |     100 |     100 | 24-25                                                                                                                                              
+ shared/components               |   90.81 |    83.63 |    90.9 |   90.96 |                                                                                                                                                    
+  AppAlertModal.tsx              |   97.43 |    93.18 |     100 |     100 | 30,59-61                                                                                                                                           
+  AppButton.tsx                  |     100 |    84.61 |     100 |     100 | 22                                                                                                                                                 
+  AppTextInput.tsx               |     100 |      100 |     100 |     100 |                                                                                                                                                    
+  Screen.tsx                     |   61.29 |    59.25 |      50 |      64 | 34-41,49,64                                                                                                                                        
+  SomnGuardLogo.tsx              |   95.23 |       75 |   96.77 |   94.31 | 171-174,190                                                                                                                                        
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+ shared/i18n                     |     100 |       75 |     100 |     100 |                                                                                                                                                    
+  constants.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                    
+  index.ts                       |     100 |       75 |     100 |     100 | 22                                                                                                                                                 
+  resources.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                    
+ shared/preferences              |   95.65 |    95.83 |     100 |     100 |                                                                                                                                                    
+  storage.ts                     |   95.65 |    95.83 |     100 |     100 | 14                                                                                                                                                 
+ shared/theme                    |   39.39 |        0 |   22.22 |   43.33 |                                                                                                                                                    
+  index.ts                       |       0 |        0 |       0 |       0 |                                                                                                                                                    
+  theme.ts                       |   39.39 |        0 |   22.22 |   43.33 | 67,139-170                                                                                                                                         
+ shared/utils                    |     100 |    97.11 |     100 |     100 |                                                                                                                                                    
+  eventDisplay.ts                |     100 |    95.94 |     100 |     100 | 32,64                                                                                                                                              
+  validation.ts                  |     100 |      100 |     100 |     100 |                                                                                                                                                    
+---------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Test Suites: 23 passed, 23 total
+Tests:       191 passed, 191 total
+Snapshots:   0 total
+Time:        13.217 s
+Ran all test suites.

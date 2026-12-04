@@ -68,7 +68,7 @@ El listado de PR #15 contiene 176 rutas y todas comienzan por `04-final-delivery
 
 El 4/12 se intentó asignar a `ariel5253`, `cjsarasty456` y `javierpintod` en los ocho PR donde faltaba alguno de esos tres usuarios: API #68 y #69, device #30, #31 y #32, portal #18, docs #53 y ADSO-3145555 #15. Las ocho operaciones fueron rechazadas con `403 Resource not accessible by integration`; no cambiaron las listas de revisores. En la interfaz de API #68, la búsqueda de `cjsarasty456` y `javierpintod` devolvió “No reviewers available”. En el PR final #15 la interfaz indica que tampoco hay revisores disponibles. Las capturas y sus hashes constan en el [registro de disponibilidad](./evidencias%20de%20actividades/04-dic-2026/GitHub/reviewer-availability-2026-12-04.md).
 
-El correo respetuoso **“Solicitud respetuosa de revisión de PR pendientes — ADSO-3145555”** fue enviado a Jesús Ariel González Bonilla, Carlos Julio Cadena Sarasty y Javier Pinto el 4/12/2026 a las 02:49, hora de Bogotá. La aclaración de nombre “Javier Pinto” se había enviado a los mismos destinatarios el 4/12 a las 02:52. La búsqueda de Gmail del 4/12 no encontró respuestas de esos tres instructores. Esto solo acredita el estado del correo consultado; no afirma que no exista comunicación por otro medio.
+El correo respetuoso **“Solicitud respetuosa de revisión de PR pendientes — ADSO-3145555”** fue enviado a Jesús Ariel González Bonilla, Carlos Julio Cadena Sarasty y Javier Pinto el 4/12/2026 a las 02:49, hora de Bogotá. La aclaración de nombre “Javier Pinto” se había enviado a los mismos destinatarios el 4/12 a las 02:52. A las 09:08 (Bogotá), Gmail registró que Javier Pinto reaccionó con “me gusta” al correo de solicitud y también a la aclaración del saludo. No se encontró texto adicional: la reacción no equivale a revisión o aprobación de PR. Véase el registro [`instructor-email-reaction-2026-12-04.md`](./evidencias%20de%20actividades/04-dic-2026/Comunicaciones/instructor-email-reaction-2026-12-04.md). Esta consulta no permite inferir el estado de otros medios.
 
 ### Qué falta para considerar aprobados los cambios
 
@@ -112,3 +112,40 @@ Se publicaron seis ramas basadas en `develop`. Cada comparación de GitHub muest
 | Docs | [Abrir comparación](https://github.com/SomnGuard/somnguard-docs/compare/develop...codex/s7-openapi-route-summaries-2026-12-04) | `d23a82e` | PR pendiente; sin solicitud posible antes de crearlo. |
 
 Con autorización de Johan, al crear los PR se podrán solicitar `ariel5253`, `cjsarasty456` y `javierpintod`, sujetos a disponibilidad y permisos de GitHub. La autorización no cuenta como solicitud enviada ni como revisión recibida. La evidencia técnica está en [`S7-branch-cleanup-2026-12-04.md`](./evidencias%20de%20actividades/04-dic-2026/S7/S7-branch-cleanup-2026-12-04.md).
+
+## Reconsulta de revisiones — 4 de diciembre de 2026, 09:35 (Bogotá)
+
+Se consultaron de nuevo los metadatos y las revisiones de los 14 PR: todos permanecen abiertos y las 14 listas de revisiones siguen vacías. PR #29, #10, #12, #49, #50 y #51 muestran a cjsarasty456, ariel5253 y javierpintod como revisores solicitados. PR SomnGuard #68, #69, #30, #31, #32, #18 y #53 muestran a ariel5253 y Brayanperdomoo; no se añadieron otros usuarios. El PR final #15 sigue abierto hacia main y no tiene revisores. No se fusionó ningún PR.
+
+La integración continúa rechazando con 403 las solicitudes de revisión adicionales en PR SomnGuard y #15. El correo enviado a los tres instructores recibió una reacción “me gusta” de Javier Pinto a las 09:08, pero no una respuesta escrita ni una revisión en GitHub. Esta reacción no cambia el estado de aprobaciones. Evidencia: [reviewer-request-results-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/GitHub/reviewer-request-results-2026-12-04.md) y [instructor-email-reaction-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/Comunicaciones/instructor-email-reaction-2026-12-04.md).
+
+S5 App tiene además la rama publicada test/s5-app-coverage-2026-12-04 (commit fc3ebb9, base develop) con cobertura global de 3,39 %, pero aún no tiene PR. Para la rama de parche de dependencias codex/s5-app-cross-spawn-patch-2026-12-04, tampoco hay PR. Ninguna se cuenta en las 14 filas hasta que se cree su PR.
+
+## Reintento autorizado — 4 de diciembre de 2026, 10:01 (Bogotá)
+
+Johan autorizó el envío de solicitudes a los tres instructores. Se reintentó añadir ariel5253, cjsarasty456 y javierpintod en API #68/#69, Device #30/#31/#32, Portal #18, Docs #53 y entrega code-sena/ADSO-3145555 #15. Las ocho operaciones respondieron 403 Resource not accessible by integration; no alteraron esos PR. Se verificó la ubicación correcta de #15 antes del intento: code-sena/ADSO-3145555, rama final-delivery-somnguard hacia main. Los seis PR de Code SENA continúan mostrando la terna solicitada. No se encontró revisión enviada como resultado; las 14 listas siguen en cero al corte previo. Evidencia del reintento: [reviewer-request-retry-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/GitHub/reviewer-request-retry-2026-12-04.md).
+
+## S5 App — nueva medición (4 de diciembre de 2026)
+
+La rama test/s5-app-coverage-2026-12-04 se actualizó; HEAD firmado y publicado e12b3ee. La ejecución npm test -- --coverage --runInBand pasó 7/7 suites y 49/49 pruebas. Cobertura global de todo src: 7,98 % de líneas, 8,72 % de sentencias, 9,88 % de funciones y 9,23 % de ramas. TypeScript pasa; ESLint dio 0 errores y 3 advertencias existentes. Se añadieron pruebas a authApi, devicesApi, usersApi y eventDisplay, pero el umbral S5 del 70 % no se alcanza. No hay PR ni CI de PR: la integración GitHub rechazó con 403 la creación. Log y SHA-256 en [S5-app-coverage-run-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/S5/S5-app-coverage-run-2026-12-04.md).
+
+## Reconsulta de revisiones — 4 de diciembre de 2026, 10:11 (Bogotá)
+
+Se consultaron las 14 listas de revisiones de nuevo: todas devuelven cero revisiones presentadas. La integración no envió ninguna de las ocho solicitudes rechazadas; las seis listas de Code SENA que ya mostraban a los tres revisores siguen sin convertirse en aprobaciones. Los estados abiertos se verificaron por última vez en los metadatos consultados a las 09:35. Sin cambios de rama, comentarios, aprobaciones ni fusiones.
+
+## Reconsulta del 4 de diciembre — 10:33 (Bogotá)
+
+Se consultaron nuevamente las 14 listas de revisiones: las 14 siguen vacías. No hay aprobación ni revisión enviada. Los seis PR de Code SENA conservan las tres solicitudes registradas previamente; las solicitudes para los siete PR de SomnGuard y el PR de entrega #15 no se pudieron añadir por `403 Resource not accessible by integration`. La reacción de Javier al correo tampoco equivale a respuesta escrita ni a revisión. No se fusionó ningún PR.
+## S5 App — revalidación y publicación bloqueada (4 de diciembre de 2026)
+
+La rama test/s5-app-coverage-2026-12-04 quedó publicada en SomnGuard/somnguard-app, desde develop, con commit firmado 0b6ee6e. La suite completa aprobó 23/23 suites y 191/191 pruebas; cobertura global de src: 70,49 % líneas, 68,51 % sentencias, 62,18 % funciones y 59,64 % ramas. TypeScript, lint y 29/29 flujos de pantalla pasan. Solo la métrica de líneas llega al 70 %.
+
+Se volvió a intentar crear el PR hacia develop; GitHub devolvió 403 Resource not accessible by integration. El estado combinado del commit no reporta checks y la consulta de workflow push no produjo ejecución. No hay PR de App para añadir a la tabla, ni revisión que solicitar para esta rama. El intento autorizado de solicitar revisores para los PR existentes también devolvió 403 en los ocho PR donde faltaban solicitudes, sin cambiar sus asignaciones. Evidencia técnica y hashes: S5-app-coverage-run-2026-12-04.md; resultado de la escritura denegada: s5-app-pr-and-review-attempt-2026-12-04.md. S5 sigue abierto por CI/PR y revisión de App, fallos #30/#31 de Device, medición DB pendiente de aclarar y validación de los instructores.
+## Reconsulta final — 2026-12-04 12:04 (Bogotá)
+
+Los 14 PR siguen abiertos/no fusionados y sus 14 listas de revisiones están vacías. Los workflows pull_request consultados al corte registran diez éxitos, dos fallas (Device #30/#31) y ningún run para Docs #53 ni entrega #15. La asignación actual es: seis PR code-sena con cjsarasty456, ariel5253 y javierpintod; siete PR SomnGuard con ariel5253 y Brayanperdomoo; el PR final #15 no tiene revisor. La repetición autorizada de solicitudes para los ocho PR donde faltaban los instructores devolvió 403 y no produjo cambios. Evidencia: [pr-status-recheck-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/GitHub/pr-status-recheck-2026-12-04.md).
+
+Para S5 App, GitHub verifica la firma del commit 0b6ee6e como válida, pero no reporta workflow de push ni CI asociado. Sigue sin PR porque crear el PR a develop devolvió 403.
+## Análisis técnico de S5 — 4 de diciembre de 2026
+
+Liquibase en un worktree aislado de `develop` validó, aplicó, revirtió y reaplicó 95 changesets (conteos 95 → 0 → 95); no es un porcentaje de cobertura unitaria ni reemplaza CI. Los jobs Device de PR #30 y #31 se inspeccionaron: ambos quedan bajo 70 % real y fallan pruebas MediaPipe por dependencias EGL/GLES ausentes; #30 registra también dos pruebas fallidas del manager. La rama firmada `codex/s5-device-coverage-ci-fix-2026-11-29-v2` añade `libgles2`, pero el push a la rama existente del PR #31 fue rechazado con GH013 (cambios solo por PR). Se dejó intacto el flujo de revisión, sin duplicar ni cerrar PR. Informe: [device-s5-ci-failure-analysis-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/GitHub/device-s5-ci-failure-analysis-2026-12-04.md) y [S5-db-liquibase-rollback-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/S5/S5-db-liquibase-rollback-2026-12-04.md).

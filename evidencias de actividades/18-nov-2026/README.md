@@ -18,12 +18,12 @@ El 18/11 se conserva como ausencia laboral declarada. Las evidencias de recupera
 
 ## S1 — arranque limpio de SomnGuard
 
-- [Video y capturas del arranque local](S1-SomnGuard-arranque-desde-cero-2026-11-25-final/README.md): PostgreSQL healthy, 92 changesets de Liquibase, API saludable y portal HTTP 200, partiendo de una base local nueva con manual y .env.example, sin modificar código.
+- [Capturas del arranque local](S1-SomnGuard-arranque-desde-cero-2026-11-25-final/README.md): PostgreSQL healthy, 92 changesets de Liquibase, API saludable y portal HTTP 200, partiendo de una base local nueva con manual y .env.example, sin modificar código. El video queda en el archivo local y no se incluyó en esta publicación.
 - El Acta menciona sustentación en vivo ante instructores. El video demuestra el procedimiento local; no se afirma que los instructores hayan aceptado sustituir la demostración en vivo.
 
 ## S2 — roles admin y user
 
-- [Video, capturas e informe de la prueba local](S2-SomnGuard-roles-admin-user-2026-11-25-final/README.md): cuentas sintéticas en base local aislada; admin obtuvo HTTP 200 y user HTTP 403 en GET /api/v1/users.
+- [Capturas e informe de la prueba local](S2-SomnGuard-roles-admin-user-2026-11-25-final/README.md): cuentas sintéticas en base local aislada; admin obtuvo HTTP 200 y user HTTP 403 en GET /api/v1/users. El video queda en el archivo local y no se incluyó en esta publicación.
 - No se publicaron contraseñas, códigos ni tokens. El rol admin se asignó solo en la base temporal de prueba; no es una cuenta administrativa de producción.
 
 ## Resultado del cierre

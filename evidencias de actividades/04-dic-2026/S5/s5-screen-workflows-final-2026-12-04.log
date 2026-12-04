@@ -1,0 +1,53 @@
+PASS src/features/screens.smoke.test.tsx (5.982 s)
+  forgot password screen
+    √ renders its initial state without requiring a real account or backend (707 ms)
+  login screen
+    √ renders its initial state without requiring a real account or backend (9 ms)
+  registration screen
+    √ renders its initial state without requiring a real account or backend (273 ms)
+  password reset screen
+    √ renders its initial state without requiring a real account or backend (9 ms)
+  email verification screen
+    √ renders its initial state without requiring a real account or backend (5 ms)
+  reset-code verification screen
+    √ renders its initial state without requiring a real account or backend (2 ms)
+  dashboard screen
+    √ renders its initial state without requiring a real account or backend (2 ms)
+  account screen
+    √ renders its initial state without requiring a real account or backend (33 ms)
+  device screen
+    √ renders its initial state without requiring a real account or backend (5 ms)
+  notifications screen
+    √ renders its initial state without requiring a real account or backend (33 ms)
+  history screen
+    √ renders its initial state without requiring a real account or backend (17 ms)
+  preferences screen
+    √ renders its initial state without requiring a real account or backend (3 ms)
+  privacy screen
+    √ renders its initial state without requiring a real account or backend (3 ms)
+  profile screen
+    √ renders its initial state without requiring a real account or backend (8 ms)
+  support screen
+    √ renders its initial state without requiring a real account or backend (5 ms)
+  new-email verification screen
+    √ renders its initial state without requiring a real account or backend (2 ms)
+  screen workflows
+    √ validates a password-reset request and submits normalized email (20 ms)
+    √ validates reset-password inputs, reports a server error, and completes a valid reset (142 ms)
+    √ accepts six email-verification digits and shows the success action (83 ms)
+    √ validates and submits a reset code against the supplied email (13 ms)
+    √ validates email-change requirements and confirms a successful change (176 ms)
+    √ submits account deletion only after confirmation (19 ms)
+    √ validates and submits the new-email verification code (191 ms)
+    √ lets a dashboard with no linked device offer the account page (64 ms)
+    √ loads event history, opens an event without evidence, and returns to the list (76 ms)
+    √ filters by catalog category, paginates, and displays returned evidence (189 ms)
+    √ falls back to client filtering if the event catalog is unavailable and clears the filter (184 ms)
+    √ maps a history load error and retries successfully (124 ms)
+    √ applies the date filter from the picker and clears it (933 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        6.449 s
+Ran all test suites matching /src\\features\\screens.smoke.test.tsx/i.
