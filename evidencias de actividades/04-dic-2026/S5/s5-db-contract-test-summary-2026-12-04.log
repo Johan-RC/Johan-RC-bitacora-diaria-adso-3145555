@@ -1,0 +1,15 @@
+SomnGuard DB schema contract test — 2026-12-04 (America/Bogota)
+Branch: codex/s5-db-contract-coverage-2026-12-04
+Base: origin/develop @ 049dc07
+Run: Bash scripts/verify-rollback.sh, fresh temporary PostgreSQL database
+
+COUNT_BEFORE=95
+COUNT_AFTER_ROLLBACK=0
+COUNT_AFTER_REAPPLY=95
+SCHEMA_CONTRACT_COVERAGE=38/38 (100.00 percent)
+SCHEMA_CONTRACT_BEHAVIOR=empty device serial rejected by ck_device_serial_not_empty
+Liquibase status: up to date
+Liquibase validate: No validation errors found.
+Rollback verification: completed successfully; temporary resources cleaned up.
+
+Scope note: 38/38 measures the explicitly declared schema contracts, not SQL source lines or exhaustive migration logic.
