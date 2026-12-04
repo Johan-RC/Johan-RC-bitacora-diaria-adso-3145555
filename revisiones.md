@@ -41,9 +41,9 @@ Los PR #30, #31 y #32 del dispositivo son propuestas sucesivas para el mismo blo
 
 Esta obligación corresponde a Johan y es distinta de las aprobaciones de los instructores. Las revisiones/comentarios encontrados en PR de compañeros están fechados el 18 de noviembre, fuera del intervalo posterior al control previsto del 20 y previo al del 27; no acreditan dos revisiones en ese intervalo.
 
-## Estado vivo consultado el 4 de diciembre de 2026, 05:35 (Bogotá)
+## Estado vivo consultado el 4 de diciembre de 2026, 05:48 (Bogotá)
 
-Se consultaron de nuevo los 14 PR relacionados con el plan. Todos siguen abiertos y las 14 consultas de revisiones devuelven cero revisiones enviadas. Una revisión solicitada no es una aprobación. Los PR de los repositorios de código SomnGuard y design-software apuntan a `develop`; el PR #15 pertenece al repositorio independiente de entrega ADSO-3145555 y apunta a `main`.
+Se reconsultaron los 14 PR relacionados con el plan el 4/12 a las 05:47 (Bogotá): todos siguen abiertos y apuntan a las ramas registradas en la tabla. A las 05:48, las 14 consultas de revisiones devuelven cero revisiones enviadas. La consulta de CI para los heads actuales muestra diez ejecuciones exitosas, dos fallidas (device #30 y #31) y ninguna ejecución para docs #53 ni entrega #15. Una revisión solicitada no es una aprobación. Los PR de los repositorios de código SomnGuard y design-software apuntan a `develop`; el PR #15 pertenece al repositorio independiente de entrega ADSO-3145555 y apunta a `main`.
 
 | Ítem | PR | Rama fuente → destino | Revisores que aparecen ahora | CI del head consultado | Revisiones enviadas |
 |---|---|---|---|---|---:|

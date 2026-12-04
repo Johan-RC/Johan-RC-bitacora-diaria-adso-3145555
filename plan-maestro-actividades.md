@@ -4,7 +4,7 @@
 **Ficha:** ADSO-3145555  
 **Periodo del plan:** 14 de noviembre al 4 de diciembre de 2026  
 **Entrega y sustentación:** 5 de diciembre de 2026  
-**Corte de este estado:** 4 de diciembre de 2026, 05:35 (Bogotá)
+**Corte de este estado:** 4 de diciembre de 2026, 05:48 (Bogotá)
 
 ## Cómo usar este cuadro
 
@@ -65,7 +65,7 @@ Este es un estado operativo de las fechas de trabajo acordadas; la recuperación
 
 | Ítem | Actividad del Acta | Evidencia requerida | Obligatorio | Estado verificado al corte |
 |---|---|---|---|---|
-| I1 | Firmar todos los commits desde el inicio del plan con identidad propia. | Historial de commits con firma GitHub `Verified` e identidad de Johan. | Sí (O) | El barrido histórico previo verificó 66 commits propios firmados; ocho commits de merge generados por GitHub se distinguen de los commits personales. El commit P-J8 `ed4fc340` fue verificado localmente. La actualización actual de Bitácora aún debe publicarse con firma verificada. |
+| I1 | Firmar todos los commits desde el inicio del plan con identidad propia. | Historial de commits con firma GitHub `Verified` e identidad de Johan. | Sí (O) | El barrido histórico previo verificó 66 commits propios firmados; ocho commits de merge generados por GitHub se distinguen de los commits personales. El commit P-J8 `ed4fc340` fue verificado localmente. La actualización de auditoría se publicó firmada en `main` en el commit [`97af7e7`](https://github.com/Johan-RC/Johan-RC-bitacora-diaria-adso-3145555/commit/97af7e75585aea22fc0e7a3d4c20a872febae738); GitHub confirmó `verified: true` y `reason: valid` el 4/12 a las 05:44 (Bogotá). La evidencia respalda la firma de este corte; mantener firma en cada commit posterior. |
 | I2 | Mantener bitácora diaria del 14 de noviembre al 4 de diciembre con actividad real cada día hábil. | Archivos diarios fechados, avances y enlaces a evidencia; registrar ausencia o bloqueo con veracidad. | Sí (O) | Se añadieron 3 y 4 de diciembre con evidencia. Para el 2 de diciembre no se encontró registro; el archivo deja la brecha y solicita confirmación, sin inventar actividad ni ausencia. **I2 sigue sin poder acreditarse** hasta resolver esa fecha. |
 | I3 | Revisar PR de compañeros entre controles. | Al menos dos revisiones a PR de compañeros en cada intervalo de control, con comentarios comprobables. | No | No hay evidencia verificada de dos revisiones propias en cada intervalo del Acta. Las revisiones solicitadas en PR propios no cuentan como revisiones de compañeros hechas por Johan. **Pendiente; no se reconstruye retroactivamente.** |
 | I4 | Aportar a SomnGuard al menos el 17,5% de commits netos y líneas propias de la participación del equipo. | Cálculo reproducible al corte, excluyendo andamiaje, merges y archivos generados. | No | Cálculo preliminar previo: 8,96 % de commits propios y 7,59 % de líneas fuente comparables; ambos por debajo de 17,5 %. Se conserva el método como preliminar; la medición disponible no alcanza el umbral. |
