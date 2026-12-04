@@ -40,3 +40,14 @@ Los PR #30, #31 y #32 del dispositivo son propuestas sucesivas para el mismo blo
 ## I3 — Revisiones a PR de compañeros
 
 Esta obligación corresponde a Johan y es distinta de las aprobaciones de los instructores. Las revisiones/comentarios encontrados en PR de compañeros están fechados el 18 de noviembre, fuera del intervalo posterior al control previsto del 20 y previo al del 27; no acreditan dos revisiones en ese intervalo.
+
+## Actualización de PR abiertos al 4 de diciembre de 2026
+
+Se volvió a consultar GitHub el 4/12/2026. Los 12 PR registrados arriba continúan abiertos y sin revisiones enviadas. Se encontraron estos dos PR adicionales relacionados con la entrega ADSO-3145555; ninguno muestra una revisión enviada:
+
+| Alcance | PR | Rama fuente → destino | Revisores solicitados | Estado consultado al 04/12 |
+|---|---|---|---|---|
+| Auditoría documental S8–S11 | [somnguard-docs #53](https://github.com/SomnGuard/somnguard-docs/pull/53) | docs/s8-s11-doc-audit-2026-12-01 → develop | ariel5253, Brayanperdomoo | Abierto; 0 revisiones enviadas; GitHub muestra 0 checks. |
+| Entrega final SomnGuard | [ADSO-3145555 #15](https://github.com/code-sena/ADSO-3145555/pull/15) | final-delivery-somnguard → main | Ninguno | Abierto; 0 revisiones enviadas; no hay solicitud de revisión registrada. |
+
+En los 14 PR abiertos consultados no aparecen revisiones enviadas. Las solicitudes de revisión pendientes no equivalen a aprobación. El PR de documentación #53 tiene dos revisores solicitados en GitHub, y el PR de entrega final #15 no tiene revisores asignados; ambos se incluyen en la solicitud de acompañamiento a los instructores. El PR #15 apunta a main porque pertenece al repositorio de entrega ADSO-3145555, no a uno de los repositorios de aplicación SomnGuard.
