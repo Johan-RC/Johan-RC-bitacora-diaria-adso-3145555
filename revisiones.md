@@ -169,3 +169,7 @@ Con autorización de Johan, se publicaron dos revisiones `REQUEST_CHANGES` en PR
 Se consultó nuevamente [ADSO-3145555 #15](https://github.com/code-sena/ADSO-3145555/pull/15): continúa abierto, sin merge y sin revisiones presentadas. La lista de revisores de GitHub respondió “No reviewers available for this pull request”; no permitió solicitar a `ariel5253`, `cjsarasty456` ni `javierpintod`. El PR se dejó sin cambios. Esta limitación corresponde al selector de GitHub para este repositorio, no a una respuesta de los instructores.
 
 La reconsulta del 6/12 también confirmó CI exitosa, pero cero revisiones enviadas, para DB #45, API #74 y #75, App #39 y Device #36. Docs #53 sigue sin run visible y sin revisiones. Los enlaces a cada ejecución y el estado observado están en [`2026-12-06.md`](2026-12-06.md).
+
+## Revalidación de App #39 — 6 de diciembre de 2026
+
+Tras publicar las ocho redirecciones de compatibilidad en el head firmado `9296459bc61247a23462fceda466a7e2a02020c5`, la ejecución [App CI #13](https://github.com/SomnGuard/somnguard-app/actions/runs/47632963702) concluyó con éxito. El PR sigue abierto hacia `develop`, con cero revisiones enviadas y sin merge. Los PR de SomnGuard continúan sin respuestas de instructores; las solicitudes faltantes no se pudieron añadir por 403 de la integración de GitHub. La reconsulta completa de los 22 PR, incluyendo las listas vacías, está en [PR-status-2026-12-06.md](evidencias%20de%20actividades/06-dic-2026/GitHub/PR-status-2026-12-06.md).
