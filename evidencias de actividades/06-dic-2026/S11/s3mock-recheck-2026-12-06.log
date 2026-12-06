@@ -1,0 +1,30 @@
+Starting isolated project somnguard-s11-recheck-20261206
+ Volume somnguard-s11-recheck-20261206_s3mock-data Creating
+ Network somnguard-s11-recheck-20261206_default Creating
+ Volume somnguard-s11-recheck-20261206_s3mock-data Created
+ Network somnguard-s11-recheck-20261206_default Created
+ Container somnguard-s11-recheck-20261206-minio-1 Creating
+ Container somnguard-s11-recheck-20261206-minio-1 Created
+ Container somnguard-s11-recheck-20261206-minio-1 Starting
+ Container somnguard-s11-recheck-20261206-minio-1 Started
+Unable to find image 'amazon/aws-cli:2' locally
+docker: Error response from daemon: failed to resolve reference "docker.io/amazon/aws-cli:2": docker.io/amazon/aws-cli:2: not found
+
+Run 'docker run --help' for more information
+HEAD bytes=40
+s11-verification/2026-12-06/s3-smoke.txt
+GET hash matches PUT: a18a8062c5bfc405d6259b959478f5b4766b829e00baa6869d6f48dbf4c76838
+ Container somnguard-s11-recheck-20261206-minio-1 Stopping
+ Container somnguard-s11-recheck-20261206-minio-1 Stopped
+ Container somnguard-s11-recheck-20261206-minio-1 Starting
+ Container somnguard-s11-recheck-20261206-minio-1 Started
+a18a8062c5bfc405d6259b959478f5b4766b829e00baa6869d6f48dbf4c76838  /tmp/s3-after-restart.txt
+PERSISTENCE_PASS
+ Container somnguard-s11-recheck-20261206-minio-1 Stopping
+ Container somnguard-s11-recheck-20261206-minio-1 Stopped
+ Container somnguard-s11-recheck-20261206-minio-1 Removing
+ Container somnguard-s11-recheck-20261206-minio-1 Removed
+ Volume somnguard-s11-recheck-20261206_s3mock-data Removing
+ Network somnguard-s11-recheck-20261206_default Removing
+ Volume somnguard-s11-recheck-20261206_s3mock-data Removed
+ Network somnguard-s11-recheck-20261206_default Removed

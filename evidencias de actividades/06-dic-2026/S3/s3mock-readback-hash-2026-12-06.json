@@ -1,0 +1,6 @@
+{
+  "sha256": "18a3d6e671f33be59fd2828812d2633ca6dcc881d6b7f823487bc13fe2b62d6a",
+  "match_previous_upload": true,
+  "object_bytes": 658,
+  "object_store": "S3Mock local"
+}

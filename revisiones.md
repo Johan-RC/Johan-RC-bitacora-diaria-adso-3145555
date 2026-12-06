@@ -155,3 +155,17 @@ Liquibase en un worktree aislado de `develop` validó, aplicó, revirtió y reap
 El PR [code-sena/design-software-web-shell #53](https://github.com/code-sena/design-software-web-shell/pull/53), rama `fix/pj5-federation-security-2026-12-04` hacia `develop`, sigue abierto y mergeable; head firmado/verificado `7692dc55196f66b4e8b6a56f80b61a9bfcb57c1d`. GitHub registra a `cjsarasty456`, `ariel5253` y `javierpintod` como revisores solicitados y cero revisiones presentadas. CI [#80](https://github.com/code-sena/design-software-web-shell/actions/runs/47437564903) está exitoso: 214/214 pruebas, checks estáticos/build y E5 de navegador 4/4. La validación E5 contra ambiente desplegado quedó omitida. La primera ejecución #79 falló tres pruebas y quedó corregida en el commit que precede al #80; el detalle está en el informe P-J5.
 
 La rama no se fusionó. Para el cierre técnico independiente todavía hay que validar autorización por endpoint en IAM/API, política CSP y publicación con integridad/procedencia verificable; el timeout de `import()` no cancela la carga subyacente. Evidencia: [P-J5-STRIDE-remediation-2026-12-04.md](./evidencias%20de%20actividades/04-dic-2026/P-J5/P-J5-STRIDE-remediation-2026-12-04.md).
+
+## Reconsulta complementaria — 6 de diciembre de 2026
+
+Se verificaron los 22 PR relacionados con el plan. Siguen abiertos y sin revisiones presentadas. Hay 18 CI exitosas, dos fallidas (Device #30/#31) y dos sin ejecución visible (Docs #53 y entrega #15). DB #45 ya existía; no se creó un PR duplicado. El detalle, enlaces a los workflows y fallos está en [la evidencia de GitHub del 6/12](evidencias%20de%20actividades/06-dic-2026/GitHub/PR-status-2026-12-06.md). La fotografía histórica del 4/12 se conserva sin cambios.
+
+## Revisiones propias a PR de compañeros — 6 de diciembre de 2026
+
+Con autorización de Johan, se publicaron dos revisiones `REQUEST_CHANGES` en PR de Brayanperdomoo. La revisión del portal [#21](https://github.com/SomnGuard/somnguard-portal/pull/21#pullrequestreview-6209398175) y la de API [#73](https://github.com/SomnGuard/somnguard-api/pull/73#pullrequestreview-6209400752) encontraron diffs de comentarios y texto de log sin cambios de comportamiento observables; ambas solicitan cambiar el destino de `main` a `develop`, según el flujo acordado. GitHub mostró un check exitoso en cada PR y aprobación obligatoria pendiente. No se aprobaron ni fusionaron. Son revisiones complementarias posteriores al corte y no acreditan retroactivamente los controles previos. Detalle: [I3-peer-pr-review-2026-12-06.md](evidencias%20de%20actividades/06-dic-2026/I3/I3-peer-pr-review-2026-12-06.md).
+
+## Reconsulta del PR de entrega — 6 de diciembre de 2026
+
+Se consultó nuevamente [ADSO-3145555 #15](https://github.com/code-sena/ADSO-3145555/pull/15): continúa abierto, sin merge y sin revisiones presentadas. La lista de revisores de GitHub respondió “No reviewers available for this pull request”; no permitió solicitar a `ariel5253`, `cjsarasty456` ni `javierpintod`. El PR se dejó sin cambios. Esta limitación corresponde al selector de GitHub para este repositorio, no a una respuesta de los instructores.
+
+La reconsulta del 6/12 también confirmó CI exitosa, pero cero revisiones enviadas, para DB #45, API #74 y #75, App #39 y Device #36. Docs #53 sigue sin run visible y sin revisiones. Los enlaces a cada ejecución y el estado observado están en [`2026-12-06.md`](2026-12-06.md).

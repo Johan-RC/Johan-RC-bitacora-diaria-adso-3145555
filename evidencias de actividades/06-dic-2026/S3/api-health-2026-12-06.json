@@ -1,0 +1,7 @@
+{
+  "verified_at_utc": "2026-12-06T07:35:07.9602387Z",
+  "endpoint": "http://127.0.0.1:18080/actuator/health",
+  "status": "UP",
+  "database": "UP",
+  "ping": "UP"
+}

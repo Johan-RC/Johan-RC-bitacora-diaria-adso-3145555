@@ -24,3 +24,9 @@ Se reemplazaron los literales ambiguos por datos TEST_ONLY en cinco clases de pr
 La rama quedó publicada desde develop. GitHub rechazó la creación del PR por el error 403 Resource not accessible by integration. No hay PR, ejecución de CI ni solicitud de revisores para esta rama. Enlace para abrirlo manualmente: https://github.com/SomnGuard/somnguard-api/compare/develop...codex/s6-api-test-fixtures-2026-12-04
 
 La corrección local de S6 está preparada, pero su aceptación formal requiere CI y revisión del PR. La autenticidad de los archivos locales ignorados queda sin verificar, sin exponer sus contenidos.
+
+## Actualización posterior al corte — 6 de diciembre de 2026
+
+La revisión anterior decía que la rama no tenía PR por el 403 recibido al intentar crearlo el 4/12. La consulta actual de GitHub confirma que luego quedó abierto [somnguard-api #74](https://github.com/SomnGuard/somnguard-api/pull/74), desde `codex/s6-api-test-fixtures-2026-12-04` hacia `develop`. El workflow `CI/CD Pipeline` del head `eb9098b` finalizó exitosamente en [run 47491572507](https://github.com/SomnGuard/somnguard-api/actions/runs/47491572507). GitHub muestra revisores solicitados y la API de revisiones aún no registra envíos. No está fusionado.
+
+Esta actualización no cambia la limitación central de S6: los archivos locales ignorados `.env`, PEM y `device_identity.json` no se leyeron, y no existe confirmación de sus responsables sobre vigencia o rotación. No se declara cero secretos vigentes en todas las máquinas.
